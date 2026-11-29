@@ -1,7 +1,4 @@
-"""
-TerraSpectra - Hyperspectral Dataset Acquisition and Verification Script
-Day 1: Automated acquisition and integrity validation of agricultural hyperspectral benchmarks.
-"""
+"""TerraSpectra Download Data module."""
 
 import os
 import sys
@@ -140,7 +137,7 @@ def main():
     target_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "raw"))
     os.makedirs(target_dir, exist_ok=True)
     print("=" * 75, flush=True)
-    print(" TerraSpectra: Day 1 Hyperspectral Dataset Acquisition & Verification", flush=True)
+    print(" TerraSpectra: Dataset Verification Hyperspectral Dataset Acquisition & Verification", flush=True)
     print(f" Destination Directory: {target_dir}", flush=True)
     print("=" * 75, flush=True)
 

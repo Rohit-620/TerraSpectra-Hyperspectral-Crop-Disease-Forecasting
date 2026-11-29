@@ -1,9 +1,9 @@
-# 🌿 TerraSpectra: Hyperspectral Crop Dataset Documentation & Scientific Evaluation
+#  TerraSpectra: Hyperspectral Crop Dataset Documentation & Scientific Evaluation
 **Project:** TerraSpectra — Intelligent Crop Disease Detection & Forecasting Using Hyperspectral Imaging  
 **Role:** ML Engineering & Data Pipeline (Exploratory Data Analysis)  
 **Author:** Rohit  
 **Working Branch:** `Rohit-EDA-Analysis`  
-**Milestone:** Day 1 — Dataset Selection, Source Verification, Metadata Cataloging & Scientific Sensor Justification  
+**Milestone:** Dataset Verification — Dataset Selection, Source Verification, Metadata Cataloging & Scientific Sensor Justification  
 **Last Updated:** November 2026  
 
 ---
@@ -136,7 +136,7 @@ The Salinas dataset provides direct proxies for crop stress and growth stages:
 
 ---
 
-## 7. Generated Project Artifacts (Day 1)
+## 7. Generated Project Artifacts (Dataset Verification)
 
 The following verified artifacts were produced and registered in the project workspace:
 - **Processed Metadata:**
@@ -146,9 +146,9 @@ The following verified artifacts were produced and registered in the project wor
   - `data/processed/salinas_metadata.json`: Technical profile of Salinas Valley.
   - `data/processed/salinas_class_distribution.csv`: Class distribution across phenological stages.
 - **High-Resolution Figures (`reports/figures/`):**
-  - `day01_sensor_comparison.png`: Comparison of spaceborne (Hyperion, PRISMA, EnMAP) and airborne sensors.
-  - `day01_indian_pines_classes.png`: Class sample frequency distribution.
-  - `day01_salinas_classes.png`: Salinas phenology and crop condition distribution.
-  - `day01_hyperspectral_cube_preview.png`: 4-panel false-color composite and ground-truth spatial maps.
+  - `sensor_comparison.png`: Comparison of spaceborne (Hyperion, PRISMA, EnMAP) and airborne sensors.
+  - `indian_pines_classes.png`: Class sample frequency distribution.
+  - `salinas_classes.png`: Salinas phenology and crop condition distribution.
+  - `hyperspectral_cube_preview.png`: 4-panel false-color composite and ground-truth spatial maps.
 - **Notebooks:**
-  - `notebooks/01_dataset_exploration.ipynb`: End-to-end reproducible Jupyter Notebook for dataset exploration.
+  - `notebooks/dataset_exploration.ipynb`: End-to-end reproducible Jupyter Notebook for dataset exploration.

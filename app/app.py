@@ -1,10 +1,4 @@
-"""
-🌿 TerraSpectra: Agricultural Digital Twin & Precision Management Dashboard
-An interactive Streamlit portal for multi-scale remote sensing, biophysical crop health,
-neural satellite-to-hyperspectral inversion, agronomic yield loss simulation, and VRA prescription.
-
-Run with: streamlit run app/app.py
-"""
+"""TerraSpectra App module."""
 
 import os
 import json
@@ -16,23 +10,18 @@ import matplotlib.patches as mpatches
 from matplotlib.colors import ListedColormap
 import streamlit as st
 
-# Configure page settings
 st.set_page_config(
     page_title="TerraSpectra | Agricultural Digital Twin",
-    page_icon="🌿",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# -----------------------------------------------------------------------------
-# Path Configurations
-# -----------------------------------------------------------------------------
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RAW_DATA_DIR = os.path.join(BASE_DIR, "data", "raw")
 PROC_DATA_DIR = os.path.join(BASE_DIR, "data", "processed")
 FIG_DIR = os.path.join(BASE_DIR, "reports", "figures")
 
-# Styling Constants
 STAGE_COLORS = ["#2ecc71", "#f1c40f", "#e67e22", "#e74c3c"]
 DISEASE_STAGES = [
     "Stage 0: Healthy / Asymptomatic",
@@ -50,9 +39,6 @@ INDIAN_PINES_CLASSES = [
     "Stone-Steel-Towers"
 ]
 
-# -----------------------------------------------------------------------------
-# Data Loaders (Cached)
-# -----------------------------------------------------------------------------
 @st.cache_data
 def load_base_data():
     cube_mat = sio.loadmat(os.path.join(RAW_DATA_DIR, "Indian_pines_corrected.mat"))
@@ -67,22 +53,17 @@ def load_base_data():
 
     return cube_refl, gt, wavelengths
 
-
 @st.cache_data
 def load_processed_summaries():
-    df_yield = pd.read_csv(os.path.join(PROC_DATA_DIR, "day09_yield_loss_simulation_summary.csv"))
-    df_s2 = pd.read_csv(os.path.join(PROC_DATA_DIR, "day09_spectral_super_resolution_metrics.csv"))
-    df_scout = pd.read_csv(os.path.join(PROC_DATA_DIR, "day09_uncertainty_risk_profile.csv"))
+    df_yield = pd.read_csv(os.path.join(PROC_DATA_DIR, "yield_loss_simulation_summary.csv"))
+    df_s2 = pd.read_csv(os.path.join(PROC_DATA_DIR, "spectral_super_resolution_metrics.csv"))
+    df_scout = pd.read_csv(os.path.join(PROC_DATA_DIR, "uncertainty_risk_profile.csv"))
 
-    with open(os.path.join(PROC_DATA_DIR, "day09_digital_twin_telemetry.json"), "r") as f:
+    with open(os.path.join(PROC_DATA_DIR, "digital_twin_telemetry.json"), "r") as f:
         telemetry = json.load(f)
 
     return df_yield, df_s2, df_scout, telemetry
 
-
-# -----------------------------------------------------------------------------
-# Helper Computations
-# -----------------------------------------------------------------------------
 def compute_indices(cube_refl, wavelengths):
     def get_band(nm):
         return int(np.argmin(np.abs(wavelengths - nm)))
@@ -106,14 +87,12 @@ def compute_indices(cube_refl, wavelengths):
     psri = (r680 - r500) / (r750 + eps)
     ndwi = (r860 - r1240) / (r860 + r1240 + eps)
 
-    # RGB Composite (approx bands ~640nm, 550nm, 470nm)
     rgb = np.stack([
         np.clip(r670 * 3.5, 0, 1),
         np.clip(cube_refl[:, :, get_band(550.0)] * 3.5, 0, 1),
         np.clip(cube_refl[:, :, get_band(470.0)] * 3.5, 0, 1)
     ], axis=-1)
 
-    # False Color CIR (NIR, Red, Green)
     cir = np.stack([
         np.clip(r800 * 2.5, 0, 1),
         np.clip(r670 * 3.0, 0, 1),
@@ -126,13 +105,9 @@ def compute_indices(cube_refl, wavelengths):
         "PSRI": psri, "NDWI": ndwi
     }
 
-
-# -----------------------------------------------------------------------------
-# Main Application Layout
-# -----------------------------------------------------------------------------
 def main():
     st.sidebar.image("https://raw.githubusercontent.com/google-deepmind/antigravity/main/docs/assets/logo.png", width=120) if False else None
-    st.sidebar.title("🌿 TerraSpectra Digital Twin")
+    st.sidebar.title(" TerraSpectra Digital Twin")
     st.sidebar.markdown("**Intelligent Crop Health & Hyperspectral Remote Sensing Portal**")
 
     cube_refl, gt, wavelengths = load_base_data()
@@ -147,15 +122,15 @@ def main():
     menu = st.sidebar.radio(
         "Navigation Module",
         [
-            "🛰️ Geospatial Farm Explorer",
-            "🔬 Satellite-to-UAV Super-Resolution",
-            "🌾 Agronomic Yield Impact & VRA",
-            "🚁 UAV Mission & Edge Telemetry",
-            "🎯 Uncertainty & Field Scouting",
-            "📈 Multi-Temporal Phenology & Forecasting",
-            "⚡ Real-Time FastAPI Microservice Tester",
-            "🛡️ MLOps Sensor Drift & Model Governance",
-            "📊 Executive System Overview"
+            "Geospatial Farm Explorer",
+            "Satellite-to-UAV Super-Resolution",
+            "Agronomic Yield Impact & VRA",
+            "UAV Mission & Edge Telemetry",
+            "Uncertainty & Field Scouting",
+            "Multi-Temporal Phenology & Forecasting",
+            "Real-Time FastAPI Microservice Tester",
+            "MLOps Sensor Drift & Model Governance",
+            "Executive System Overview"
         ]
     )
 
@@ -169,11 +144,8 @@ def main():
         "• Total Acreage: 841.0 ha"
     )
 
-    # =========================================================================
-    # MODULE 1: Geospatial Farm Explorer
-    # =========================================================================
-    if menu == "🛰️ Geospatial Farm Explorer":
-        st.header("🛰️ Geospatial Farm Explorer & Spectral Slicer")
+    if menu == "Geospatial Farm Explorer":
+        st.header("Geospatial Farm Explorer & Spectral Slicer")
         st.markdown(
             "Inspect calibrated hyperspectral reflectance cubes across optical bands, "
             "narrowband biophysical indices, and interactive continuous pixel spectroscopy."
@@ -216,7 +188,7 @@ def main():
             plt.close(fig_map)
 
         with col2:
-            st.subheader("🔬 Interactive Pixel Spectral Signature Probe")
+            st.subheader(" Interactive Pixel Spectral Signature Probe")
             st.markdown("Query the continuous 200-band reflectance profile at specific spatial coordinates:")
             x_coord = st.slider("X Coordinate (0 to 144)", 0, 144, 72)
             y_coord = st.slider("Y Coordinate (0 to 144)", 0, 144, 72)
@@ -230,7 +202,6 @@ def main():
             fig_spec, ax_spec = plt.subplots(figsize=(7, 4.5), dpi=150)
             ax_spec.plot(wavelengths, spec_pixel, color="#2980b9", linewidth=2.2, label=f"Pixel ({x_coord}, {y_coord})")
 
-            # Reference Healthy Soybean vs Diseased
             healthy_mask = (gt == 10)
             if np.sum(healthy_mask) > 0:
                 ax_spec.plot(wavelengths, np.mean(cube_refl[healthy_mask], axis=0), color="#27ae60", linestyle="--", alpha=0.7, label="Soybean Healthy Ref")
@@ -251,11 +222,8 @@ def main():
                 f"- NDWI: `{indices['NDWI'][y_coord, x_coord]:.3f}`"
             )
 
-    # =========================================================================
-    # MODULE 2: Satellite-to-UAV Super-Resolution
-    # =========================================================================
-    elif menu == "🔬 Satellite-to-UAV Super-Resolution":
-        st.header("🔬 Multi-Scale Satellite-to-UAV Spectral Super-Resolution")
+    elif menu == "Satellite-to-UAV Super-Resolution":
+        st.header(" Multi-Scale Satellite-to-UAV Spectral Super-Resolution")
         st.markdown(
             "Bridging the spaceborne-airborne trade-off: **Satellite2HyperNet** maps 12 broad Sentinel-2 MSI "
             "spectral bands into 200 contiguous hyperspectral channels ($400 - 2450\\text{ nm}$)."
@@ -268,20 +236,17 @@ def main():
             m3.metric("Spectral Angle (SAM)", f"{df_s2['SAM_deg'].iloc[0]:.2f}°", "Target < 5.0°")
             m4.metric("ERGAS Metric", f"{df_s2['ERGAS'].iloc[0]:.2f}", "Optimal < 4.0")
 
-        st.image(os.path.join(FIG_DIR, "day09_satellite_to_hyperspectral_super_resolution.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "satellite_to_hyperspectral_super_resolution.png"), use_container_width=True)
 
-        st.subheader("💡 Agronomic Significance of Spaceborne Neural Inversion")
+        st.subheader(" Agronomic Significance of Spaceborne Neural Inversion")
         st.markdown(
             "1. **Broadband Sentinel-2 Revisit:** Captures global farmland every 5 days for free, but lacks narrow red-edge channels.\n"
             "2. **Neural Band Recovery:** Deep residual inversion synthesizes the continuous Lagrangian Red Edge Inflection Point (REIP) and photosystem xanthophyll dip ($531\\text{ nm}$).\n"
             "3. **Targeted UAV Drone Dispatch:** Identifies regional latent stress foci autonomously, triggering high-resolution UAV flight missions only when necessary."
         )
 
-    # =========================================================================
-    # MODULE 3: Agronomic Yield Impact & VRA
-    # =========================================================================
-    elif menu == "🌾 Agronomic Yield Impact & VRA":
-        st.header("🌾 Agronomic Yield-Loss Impact Simulation & Precision VRA")
+    elif menu == "Agronomic Yield Impact & VRA":
+        st.header(" Agronomic Yield-Loss Impact Simulation & Precision VRA")
         st.markdown(
             "Simulating biophysical Radiation-Use Efficiency (RUE) degradation and comparing "
             "**Unmanaged Epidemics**, **Uniform Blanket Prophylaxis**, and **TerraSpectra Autonomous VRA**."
@@ -307,9 +272,9 @@ def main():
             s3.metric("Unmanaged Crop Yield Loss", f"-{df_yield['loss_unmanaged_pct'].mean():.1f}%", "Severe Collapse")
             s4.metric("TerraSpectra VRA Yield Loss", f"-{df_yield['loss_vra_pct'].mean():.1f}%", "+34.5% Yield Preserved")
 
-            st.image(os.path.join(FIG_DIR, "day09_crop_yield_loss_and_economic_impact.png"), use_container_width=True)
+            st.image(os.path.join(FIG_DIR, "crop_yield_loss_and_economic_impact.png"), use_container_width=True)
 
-            st.subheader("📋 Field Parcel Agronomic Balance Sheet")
+            st.subheader(" Field Parcel Agronomic Balance Sheet")
             st.dataframe(
                 df_yield[[
                     "parcel_id", "crop_name", "area_ha", "mean_dsi",
@@ -320,33 +285,27 @@ def main():
                 use_container_width=True
             )
 
-    # =========================================================================
-    # MODULE 4: UAV Mission & Edge Telemetry
-    # =========================================================================
-    elif menu == "🚁 UAV Mission & Edge Telemetry":
-        st.header("🚁 Autonomous UAV Mission Planning & Edge Telemetry")
+    elif menu == "UAV Mission & Edge Telemetry":
+        st.header(" Autonomous UAV Mission Planning & Edge Telemetry")
         st.markdown(
             "Real-time operational command telemetry from onboard autonomous drones "
             "executing energy-aware Boustrophedon sweeps and INT8 edge classification."
         )
 
-        st.image(os.path.join(FIG_DIR, "day08_autonomous_uav_mission_trajectory.png"), use_container_width=True)
-        st.image(os.path.join(FIG_DIR, "day08_edge_quantization_and_hardware_benchmarks.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "autonomous_uav_mission_trajectory.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "edge_quantization_and_hardware_benchmarks.png"), use_container_width=True)
 
-    # =========================================================================
-    # MODULE 5: Uncertainty & Field Scouting
-    # =========================================================================
-    elif menu == "🎯 Uncertainty & Field Scouting":
-        st.header("🎯 Uncertainty Quantification & Ground Scouting Route Planner")
+    elif menu == "Uncertainty & Field Scouting":
+        st.header(" Uncertainty Quantification & Ground Scouting Route Planner")
         st.markdown(
             "Conformal prediction bounds (95% CI) and Monte Carlo Ensemble Dropout mapping "
             "epistemic model uncertainty to direct human agronomists to high-priority inspection foci."
         )
 
-        st.image(os.path.join(FIG_DIR, "day09_uncertainty_quantization_and_risk_profiling.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "uncertainty_quantization_and_risk_profiling.png"), use_container_width=True)
 
         if data_loaded:
-            st.subheader("🚨 Prioritized Field Scout Inspection Manifest")
+            st.subheader(" Prioritized Field Scout Inspection Manifest")
             st.dataframe(
                 df_scout[[
                     "scout_sequence_rank", "parcel_id", "crop_name", "area_ha",
@@ -356,37 +315,34 @@ def main():
                 use_container_width=True
             )
 
-    # =========================================================================
-    # MODULE 6: Multi-Temporal Phenology & Forecasting
-    # =========================================================================
-    elif menu == "📈 Multi-Temporal Phenology & Forecasting":
-        st.header("📈 Multi-Temporal Crop Phenology & Disease Progression Forecasting")
+    elif menu == "Multi-Temporal Phenology & Forecasting":
+        st.header(" Multi-Temporal Crop Phenology & Disease Progression Forecasting")
         st.markdown(
             "Coupling non-linear epidemic dynamics with cumulative Growing Degree Days (GDD), "
             "atmospheric Vapor Pressure Deficit (VPD), and precision intervention timings."
         )
 
-        st.image(os.path.join(FIG_DIR, "day10_multitemporal_phenology_and_disease_forecasting.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "multitemporal_phenology_and_disease_forecasting.png"), use_container_width=True)
 
-        st.subheader("🧪 Interactive Spatiotemporal Disease Progression Simulator")
+        st.subheader(" Interactive Spatiotemporal Disease Progression Simulator")
         c1, c2, c3 = st.columns(3)
         with c1:
             sim_init_dsi = st.slider("Initial DSI (t=0)", 0.05, 0.70, 0.25, step=0.05)
         with c2:
-            sim_interv_day = st.selectbox("Intervention Timing", ["No Intervention (Unchecked)", "Day 7 (Early VRA)", "Day 14 (Delayed VRA)", "Day 21 (Late VRA)"])
+            sim_interv_day = st.selectbox("Intervention Timing", ["No Intervention (Unchecked)", "Early Intervention (T+7)", "Delayed Intervention (T+14)", "Late Intervention (T+21)"])
         with c3:
             sim_vpd = st.slider("Mean VPD (kPa)", 0.8, 2.5, 1.5, step=0.1)
 
         interv_map = {
             "No Intervention (Unchecked)": None,
-            "Day 7 (Early VRA)": 7,
-            "Day 14 (Delayed VRA)": 14,
-            "Day 21 (Late VRA)": 21
+            "Early Intervention (T+7)": 7,
+            "Delayed Intervention (T+14)": 14,
+            "Late Intervention (T+21)": 21
         }
         interv_val = interv_map[sim_interv_day]
         days_sim = [0, 7, 14, 21, 28, 35, 42]
 
-        from scripts.day10_multitemporal_forecasting_and_production_mlops import simulate_multitemporal_progression
+        from scripts.multitemporal_forecasting_mlops import simulate_multitemporal_progression
         sim_traj = simulate_multitemporal_progression(sim_init_dsi, np.array(days_sim), 12.8, sim_vpd, intervention_day=interv_val)
 
         col_metric1, col_metric2, col_metric3 = st.columns(3)
@@ -396,21 +352,18 @@ def main():
 
         col_metric1.metric("Final Projected DSI (t=42d)", f"{final_dsi:.3f}", "Terminal Severity")
         col_metric2.metric("Harvested Yield Retention", f"{yield_ret:.1f}%", f"{-(100-yield_ret):.1f}% Loss")
-        col_metric3.metric("Projected Net Revenue", f"${net_ret:,.2f} /ha", "+$642 vs Unchecked" if interv_val == 7 else "Suboptimal")
+        col_metric3.metric("Projected Net Revenue", f"${net_ret:,.2f} /ha", "+$642 vs Unchecked" if interv_val is not None else "Suboptimal")
 
-    # =========================================================================
-    # MODULE 7: Real-Time FastAPI Microservice Tester
-    # =========================================================================
-    elif menu == "⚡ Real-Time FastAPI Microservice Tester":
-        st.header("⚡ Real-Time High-Throughput FastAPI Inference Microservice")
+    elif menu == "Real-Time FastAPI Microservice Tester":
+        st.header(" Real-Time High-Throughput FastAPI Inference Microservice")
         st.markdown(
             "Interact directly with the live REST API microservice (`app/api.py`) engineered for smart tractor booms, "
             "UAV payload computers, and regional satellite pipelines."
         )
 
-        st.image(os.path.join(FIG_DIR, "day10_fastapi_production_microservice_architecture.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "fastapi_production_microservice_architecture.png"), use_container_width=True)
 
-        st.subheader("📡 Live Endpoint Query Sandbox")
+        st.subheader(" Live Endpoint Query Sandbox")
         from fastapi.testclient import TestClient
         from app.api import app as fastapi_app
         client = TestClient(fastapi_app)
@@ -421,7 +374,7 @@ def main():
             py = st.slider("Query Pixel Coordinate Y", 0, 144, 72)
             crop_sel = st.selectbox("Crop Variety", ["Soybean-mintill", "Corn-mintill", "Wheat", "Hay-windrowed"])
 
-            if st.button("🚀 Send Real-Time Inference Request (/predict/pixel)"):
+            if st.button(" Send Real-Time Inference Request (/predict/pixel)"):
                 t0 = time.perf_counter()
                 spec_in = cube_refl[py, px, :].tolist()
                 response = client.post("/predict/pixel", json={"reflectance": spec_in, "crop_type": crop_sel})
@@ -431,49 +384,42 @@ def main():
                     res_json = response.json()
                     st.success(f"Inference Completed in {lat_ms:.2f} ms (Server Reported: {res_json['inference_latency_ms']} ms)")
                     with test_col2:
-                        st.subheader("📋 JSON Response Payload")
+                        st.subheader(" JSON Response Payload")
                         st.json(res_json)
                 else:
                     st.error(f"Inference Failed with HTTP {response.status_code}")
 
-        if os.path.exists(os.path.join(PROC_DATA_DIR, "day10_api_performance_benchmarks.csv")):
-            st.subheader("⚡ Microservice Latency & Throughput Benchmark")
-            df_api = pd.read_csv(os.path.join(PROC_DATA_DIR, "day10_api_performance_benchmarks.csv"))
+        if os.path.exists(os.path.join(PROC_DATA_DIR, "api_performance_benchmarks.csv")):
+            st.subheader(" Microservice Latency & Throughput Benchmark")
+            df_api = pd.read_csv(os.path.join(PROC_DATA_DIR, "api_performance_benchmarks.csv"))
             st.dataframe(df_api, use_container_width=True)
 
-    # =========================================================================
-    # MODULE 8: MLOps Sensor Drift & Model Governance
-    # =========================================================================
-    elif menu == "🛡️ MLOps Sensor Drift & Model Governance":
-        st.header("🛡️ MLOps Spectral Sensor Drift & Population Stability Index (PSI)")
+    elif menu == "MLOps Sensor Drift & Model Governance":
+        st.header("️ MLOps Spectral Sensor Drift & Population Stability Index (PSI)")
         st.markdown(
             "Continuous automated monitoring of optical attenuation, dust build-up, and atmospheric haze "
             "to guarantee model invariant safety constraints."
         )
 
-        st.image(os.path.join(FIG_DIR, "day10_mlops_sensor_drift_and_model_governance.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "mlops_sensor_drift_and_model_governance.png"), use_container_width=True)
 
-        if os.path.exists(os.path.join(PROC_DATA_DIR, "day10_sensor_drift_governance_metrics.csv")):
-            st.subheader("📊 Sensor Calibration Drift Audit Summary")
-            df_drift = pd.read_csv(os.path.join(PROC_DATA_DIR, "day10_sensor_drift_governance_metrics.csv"))
+        if os.path.exists(os.path.join(PROC_DATA_DIR, "sensor_drift_governance_metrics.csv")):
+            st.subheader(" Sensor Calibration Drift Audit Summary")
+            df_drift = pd.read_csv(os.path.join(PROC_DATA_DIR, "sensor_drift_governance_metrics.csv"))
             st.dataframe(df_drift, use_container_width=True)
 
-    # =========================================================================
-    # MODULE 9: Executive System Overview & Capstone Defense
-    # =========================================================================
-    elif menu == "📊 Executive System Overview":
-        st.header("📊 TerraSpectra Agricultural Digital Twin Architecture & Grand Capstone")
+    elif menu == "Executive System Overview":
+        st.header(" TerraSpectra Agricultural Digital Twin Architecture & Grand Capstone")
         st.markdown("End-to-end cloud-edge system integration from spaceborne remote sensing to tractor sprayers.")
 
-        st.image(os.path.join(FIG_DIR, "day10_grand_10day_capstone_synthesis_and_roi.png"), use_container_width=True)
-        st.image(os.path.join(FIG_DIR, "day09_digital_twin_dashboard_and_architecture.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "capstone_synthesis_and_roi.png"), use_container_width=True)
+        st.image(os.path.join(FIG_DIR, "digital_twin_dashboard_and_architecture.png"), use_container_width=True)
 
-        if os.path.exists(os.path.join(PROC_DATA_DIR, "day10_capstone_grand_summary.json")):
-            with open(os.path.join(PROC_DATA_DIR, "day10_capstone_grand_summary.json"), "r") as f:
+        if os.path.exists(os.path.join(PROC_DATA_DIR, "capstone_grand_summary.json")):
+            with open(os.path.join(PROC_DATA_DIR, "capstone_grand_summary.json"), "r") as f:
                 capstone_data = json.load(f)
-            st.subheader("🏆 Grand Capstone Research Synthesis & Core Metrics")
+            st.subheader(" Grand Capstone Research Synthesis & Core Metrics")
             st.json(capstone_data)
-
 
 if __name__ == "__main__":
     main()

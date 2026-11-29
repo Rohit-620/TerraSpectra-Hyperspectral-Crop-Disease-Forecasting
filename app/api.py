@@ -1,13 +1,4 @@
-"""
-🌿 TerraSpectra: Real-Time High-Throughput RESTful Crop Disease & VRA Inference API
-FastAPI production microservice for real-time edge, UAV drone, and smart tractor
-hyperspectral telemetry ingestion, pathology diagnosis, conformal risk estimation,
-multi-temporal progression forecasting, and autonomous scouting optimization.
-
-Author: Rohit (TerraSpectra ML & Remote Sensing Team)
-Working Branch: Rohit-EDA-Analysis
-Milestone: Day 10 - Multi-Temporal Forecasting, FastAPI Microservice & MLOps Governance
-"""
+"""TerraSpectra Api module."""
 
 import os
 import json
@@ -20,12 +11,10 @@ from fastapi import FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-# Base Directory Setup
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RAW_DATA_DIR = os.path.join(BASE_DIR, "data", "raw")
 PROC_DATA_DIR = os.path.join(BASE_DIR, "data", "processed")
 
-# App Initialization
 app = FastAPI(
     title="TerraSpectra Precision Agricultural Remote Sensing & DSS API",
     description=(
@@ -39,7 +28,6 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# CORS Middleware for web/edge client integration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -50,7 +38,6 @@ app.add_middleware(
 
 START_TIME = time.time()
 
-# Taxonomy & Reference Tables
 DISEASE_STAGES = {
     0: "Stage 0: Healthy / Asymptomatic",
     1: "Stage 1: Pre-Visual Latent Stress",
@@ -74,9 +61,7 @@ INDIAN_PINES_CLASSES = [
     "Stone-Steel-Towers"
 ]
 
-# Global Cached Data Store
 DATA_CACHE: Dict[str, Any] = {}
-
 
 def load_server_cache():
     """Preloads calibrated spectral data and pre-computed risk profiles for instant sub-millisecond serving."""
@@ -95,7 +80,6 @@ def load_server_cache():
             H, W, B = cube_refl.shape
             DATA_CACHE["shape"] = (H, W, B)
 
-        # Load clean wavelengths
         wl_path = os.path.join(PROC_DATA_DIR, "indian_pines_wavelengths.csv")
         if os.path.exists(wl_path):
             import pandas as pd
@@ -105,21 +89,15 @@ def load_server_cache():
         else:
             DATA_CACHE["wavelengths"] = np.linspace(400.0, 2400.0, 200)
 
-        # Load reference baseline spectrum for drift testing
         DATA_CACHE["baseline_mean_spectrum"] = np.mean(DATA_CACHE["cube_refl"], axis=(0, 1))
 
     except Exception as e:
         DATA_CACHE["error"] = str(e)
 
-
 @app.on_event("startup")
 def startup_event():
     load_server_cache()
 
-
-# -----------------------------------------------------------------------------
-# Pydantic Request & Response Schemas
-# -----------------------------------------------------------------------------
 class HealthResponse(BaseModel):
     status: str = Field(..., example="healthy")
     version: str = Field(..., example="10.0.0")
@@ -127,7 +105,6 @@ class HealthResponse(BaseModel):
     hardware_target: str = Field(..., example="CPU/INT8 Quantized Edge Engine")
     models_loaded: List[str]
     dataset_cached: bool
-
 
 class ModelMetadataResponse(BaseModel):
     model_name: str = "TerraSpectra Precision DSS & Pathology Suite"
@@ -141,12 +118,10 @@ class ModelMetadataResponse(BaseModel):
     conformal_confidence: float = 0.95
     sla_latency_target_ms: float = 25.0
 
-
 class PixelInferenceRequest(BaseModel):
     reflectance: Optional[List[float]] = Field(None, description="200-band calibrated reflectance values (0.0 to 1.0)")
     pixel_coord: Optional[Tuple[int, int]] = Field(None, description="Spatial coordinates (x, y) within Indian Pines scene [0..144]")
     crop_type: Optional[str] = Field("Soybean-mintill", description="Crop variety label")
-
 
 class PixelInferenceResponse(BaseModel):
     predicted_stage_id: int
@@ -159,17 +134,14 @@ class PixelInferenceResponse(BaseModel):
     inference_latency_ms: float
     safety_audit_passed: bool
 
-
 class BatchPixelItem(BaseModel):
     id: int
     reflectance: Optional[List[float]] = None
     coord: Optional[Tuple[int, int]] = None
 
-
 class BatchInferenceRequest(BaseModel):
     pixels: List[BatchPixelItem]
     crop_type: Optional[str] = "Corn-mintill"
-
 
 class BatchInferenceResponse(BaseModel):
     total_pixels_processed: int
@@ -179,7 +151,6 @@ class BatchInferenceResponse(BaseModel):
     mean_latency_per_pixel_us: float
     results: List[Dict[str, Any]]
 
-
 class TrajectoryForecastRequest(BaseModel):
     initial_dsi: float = Field(..., ge=0.0, le=1.0, example=0.35)
     days_ahead: int = Field(28, ge=7, le=56, example=28)
@@ -187,7 +158,6 @@ class TrajectoryForecastRequest(BaseModel):
     daily_gdd: float = Field(12.5, description="Growing Degree Days per day (°C-day)")
     mean_vpd_kpa: float = Field(1.6, description="Vapor Pressure Deficit (kPa)")
     crop_type: str = Field("Soybean", description="Target crop")
-
 
 class TrajectoryForecastResponse(BaseModel):
     days: List[int]
@@ -199,7 +169,6 @@ class TrajectoryForecastResponse(BaseModel):
     economic_loss_usd_ha: float
     intervention_applied: bool
     net_savings_usd_ha: float
-
 
 class ScoutingCheckpoint(BaseModel):
     rank: int
@@ -213,17 +182,14 @@ class ScoutingCheckpoint(BaseModel):
     action_recommendation: str
     centroid_xy: Tuple[float, float]
 
-
 class ScoutingRouteResponse(BaseModel):
     total_parcels_prioritized: int
     optimal_inspection_route: List[ScoutingCheckpoint]
     estimated_survey_time_hours: float
     total_high_risk_acreage_ha: float
 
-
 class DriftAuditRequest(BaseModel):
     sampled_reflectance: List[List[float]] = Field(..., description="Sample of 200-band spectra to audit for sensor/optic drift")
-
 
 class DriftAuditResponse(BaseModel):
     mean_psi: float
@@ -233,10 +199,6 @@ class DriftAuditResponse(BaseModel):
     recalibration_required: bool
     governance_status: str
 
-
-# -----------------------------------------------------------------------------
-# Core Algorithmic Functions
-# -----------------------------------------------------------------------------
 def compute_spectral_indices_vector(spec: np.ndarray, wavelengths: np.ndarray) -> Dict[str, float]:
     """Computes narrow-band biophysical indices from a single 200-band reflectance spectrum."""
     def get_val(target_nm):
@@ -273,7 +235,6 @@ def compute_spectral_indices_vector(spec: np.ndarray, wavelengths: np.ndarray) -
         "SAVI": round(np.clip(savi, -1.0, 1.0), 4)
     }
 
-
 def compute_composite_dsi_from_indices(indices: Dict[str, float]) -> Tuple[float, int, List[float], float]:
     """
     Computes physics-guided Composite DSI, Pathology Stage, 95% Conformal Bounds, and VRA Dosage.
@@ -297,7 +258,7 @@ def compute_composite_dsi_from_indices(indices: Dict[str, float]) -> Tuple[float
         vra_dosage = 0.0
     elif dsi < 0.50:
         stage_id = 1
-        vra_dosage = 0.0  # Scouting advisory threshold
+        vra_dosage = 0.0
     elif dsi < 0.75:
         stage_id = 2
         vra_dosage = 1.5
@@ -305,17 +266,12 @@ def compute_composite_dsi_from_indices(indices: Dict[str, float]) -> Tuple[float
         stage_id = 3
         vra_dosage = 2.5
 
-    # Conformal 95% interval with calibrated uncertainty (sigma ≈ 0.024)
     sigma_calibrated = 0.024
     ci_low = float(np.clip(dsi - 1.96 * sigma_calibrated, 0.0, 1.0))
     ci_high = float(np.clip(dsi + 1.96 * sigma_calibrated, 0.0, 1.0))
 
     return round(dsi, 4), stage_id, [round(ci_low, 4), round(ci_high, 4)], vra_dosage
 
-
-# -----------------------------------------------------------------------------
-# RESTful API Endpoints
-# -----------------------------------------------------------------------------
 @app.get("/", tags=["General"])
 def root_endpoint():
     """Service landing page and navigation directory."""
@@ -327,7 +283,6 @@ def root_endpoint():
         "model_metadata": "/model/metadata",
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
     }
-
 
 @app.get("/health", response_model=HealthResponse, tags=["General"])
 def health_check():
@@ -343,7 +298,6 @@ def health_check():
         dataset_cached=cached
     )
 
-
 @app.get("/model/metadata", response_model=ModelMetadataResponse, tags=["Metadata"])
 def get_model_metadata():
     """Returns model versions, band definitions, and IPM agronomic thresholds."""
@@ -355,7 +309,6 @@ def get_model_metadata():
         conformal_confidence=0.95,
         sla_latency_target_ms=25.0
     )
-
 
 @app.post("/predict/pixel", response_model=PixelInferenceResponse, tags=["Inference"])
 def predict_single_pixel(req: PixelInferenceRequest):
@@ -382,7 +335,6 @@ def predict_single_pixel(req: PixelInferenceRequest):
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Coordinates ({x}, {y}) out of bounds [0..{W-1}, 0..{H-1}].")
         spec = DATA_CACHE["cube_refl"][y, x, :]
     else:
-        # Default fallback to center pixel
         spec = DATA_CACHE["cube_refl"][72, 72, :]
 
     wavelengths = DATA_CACHE.get("wavelengths", np.linspace(400.0, 2400.0, 200))
@@ -403,7 +355,6 @@ def predict_single_pixel(req: PixelInferenceRequest):
         inference_latency_ms=round(latency_ms, 3),
         safety_audit_passed=safety_audit
     )
-
 
 @app.post("/predict/batch", response_model=BatchInferenceResponse, tags=["Inference"])
 def predict_batch_pixels(req: BatchInferenceRequest):
@@ -437,7 +388,6 @@ def predict_batch_pixels(req: BatchInferenceRequest):
         dsi_list.append(dsi)
         stage_name = DISEASE_STAGES[stage_id]
         stage_counts[stage_name] += 1
-        # Assume 1 pixel = 20m x 20m = 0.04 ha in Indian Pines
         pixel_ha = 0.04
         total_chem += vra_dosage * pixel_ha
 
@@ -461,7 +411,6 @@ def predict_batch_pixels(req: BatchInferenceRequest):
         results=results
     )
 
-
 @app.post("/forecast/trajectory", response_model=TrajectoryForecastResponse, tags=["Forecasting"])
 def forecast_disease_trajectory(req: TrajectoryForecastRequest):
     """
@@ -471,7 +420,6 @@ def forecast_disease_trajectory(req: TrajectoryForecastRequest):
     days = list(range(0, req.days_ahead + 1, 7))
     gdd_series = [round(d * req.daily_gdd, 1) for d in days]
 
-    # Map GDD to phenology
     pheno_stages = []
     for gdd in gdd_series:
         if gdd < 150:
@@ -483,8 +431,6 @@ def forecast_disease_trajectory(req: TrajectoryForecastRequest):
         else:
             pheno_stages.append("R6 Maturity")
 
-    # Logistic Epidemic Model coupled with microclimate factors:
-    # dDSI/dt = r * DSI * (1 - DSI) * (VPD_factor)
     r_base = 0.082
     vpd_factor = float(np.clip(req.mean_vpd_kpa / 1.5, 0.8, 1.4))
     r_effective = r_base * vpd_factor
@@ -498,11 +444,9 @@ def forecast_disease_trajectory(req: TrajectoryForecastRequest):
         dt = 7.0
         if req.intervention_day is not None and d >= req.intervention_day:
             intervention_active = True
-            # Fungicide suppression: negative growth rate
             suppression_rate = -0.065
             curr_dsi = max(0.08, curr_dsi * math.exp(suppression_rate * dt))
         else:
-            # Unchecked progression
             curr_dsi = curr_dsi + r_effective * curr_dsi * (1.0 - curr_dsi) * dt
             curr_dsi = min(1.0, curr_dsi)
 
@@ -519,13 +463,11 @@ def forecast_disease_trajectory(req: TrajectoryForecastRequest):
             dominant_stages.append("Stage 3 (Necrotic)")
 
     final_dsi = dsi_progression[-1]
-    # Yield retention based on Monteith RUE:
     yield_retention = float(np.clip(100.0 - 55.0 * (final_dsi ** 1.35), 45.0, 100.0))
-    baseline_loss = (100.0 - yield_retention) / 100.0 * 220.0 * 9.5  # Corn: $220/ton, 9.5 t/ha
+    baseline_loss = (100.0 - yield_retention) / 100.0 * 220.0 * 9.5
     loss_usd = round(baseline_loss, 2)
 
     if intervention_active:
-        # Compare against unchecked
         unchecked_final = req.initial_dsi
         for _ in days[1:]:
             unchecked_final += r_effective * unchecked_final * (1.0 - unchecked_final) * 7.0
@@ -546,19 +488,17 @@ def forecast_disease_trajectory(req: TrajectoryForecastRequest):
         net_savings_usd_ha=net_savings
     )
 
-
 @app.post("/scouting/optimize", response_model=ScoutingRouteResponse, tags=["Scouting"])
 def get_optimal_scouting_route(max_checkpoints: int = Query(5, ge=1, le=20)):
     """
     Returns prioritized agronomist field checkpoints ranked by high epistemic uncertainty
     and disease severity to guide ground-truth inspection missions.
     """
-    scout_path = os.path.join(PROC_DATA_DIR, "day09_uncertainty_risk_profile.csv")
+    scout_path = os.path.join(PROC_DATA_DIR, "uncertainty_risk_profile.csv")
     if os.path.exists(scout_path):
         import pandas as pd
         df = pd.read_csv(scout_path)
     else:
-        # Fallback static top manifests
         data = [
             {"scout_sequence_rank": 1, "parcel_id": 30, "crop_name": "Soybean-mintill", "area_ha": 43.28, "mean_dsi": 0.864, "epistemic_uncertainty": 0.0214, "conformal_95_ci": "[0.822, 0.906]", "scout_priority_score": 9.42, "action_recommendation": "CRITICAL: Immediate Scout Verification & Spray"},
             {"scout_sequence_rank": 2, "parcel_id": 32, "crop_name": "Soybean-mintill", "area_ha": 32.36, "mean_dsi": 0.841, "epistemic_uncertainty": 0.0198, "conformal_95_ci": "[0.802, 0.880]", "scout_priority_score": 9.15, "action_recommendation": "CRITICAL: Immediate Scout Verification & Spray"},
@@ -587,7 +527,6 @@ def get_optimal_scouting_route(max_checkpoints: int = Query(5, ge=1, le=20)):
             centroid_xy=(float(20.0 + idx * 15.0), float(30.0 + idx * 12.0))
         ))
 
-    # Approx 25 minutes per parcel survey + 10 minutes transit
     est_hours = round(len(route) * (35.0 / 60.0), 2)
 
     return ScoutingRouteResponse(
@@ -596,7 +535,6 @@ def get_optimal_scouting_route(max_checkpoints: int = Query(5, ge=1, le=20)):
         estimated_survey_time_hours=est_hours,
         total_high_risk_acreage_ha=round(tot_area, 2)
     )
-
 
 @app.post("/governance/drift-audit", response_model=DriftAuditResponse, tags=["MLOps"])
 def audit_sensor_drift(req: DriftAuditRequest):
@@ -613,8 +551,6 @@ def audit_sensor_drift(req: DriftAuditRequest):
 
     sample_mean_spectrum = np.mean(arr, axis=0)
 
-    # Compute band-wise PSI
-    # PSI = sum((Actual% - Expected%) * ln(Actual% / Expected%))
     eps = 1e-6
     expected_dist = np.clip(base_spectrum, eps, 1.0)
     expected_dist /= np.sum(expected_dist)
@@ -623,10 +559,9 @@ def audit_sensor_drift(req: DriftAuditRequest):
     actual_dist /= np.sum(actual_dist)
 
     psi_per_band = (actual_dist - expected_dist) * np.log((actual_dist + eps) / (expected_dist + eps))
-    mean_psi = float(np.mean(np.abs(psi_per_band))) * 10.0  # Normalized scale
+    mean_psi = float(np.mean(np.abs(psi_per_band))) * 10.0
     max_psi = float(np.max(np.abs(psi_per_band))) * 10.0
 
-    # Wasserstein-1 distance between mean spectra
     wasserstein_dist = float(np.mean(np.abs(sample_mean_spectrum - base_spectrum)))
 
     if mean_psi < 0.10:

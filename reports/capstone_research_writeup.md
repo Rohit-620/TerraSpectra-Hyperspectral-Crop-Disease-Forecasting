@@ -1,6 +1,6 @@
-# 🌿 TerraSpectra — Capstone Research & Engineering Write-Up
+#  TerraSpectra — Capstone Research & Engineering Write-Up
 **Project:** TerraSpectra — Intelligent Crop Disease Detection & Forecasting Using Hyperspectral Imaging  
-**Period:** November 12, 2026 – November 26, 2026 (Milestones: Day 1 to Day 10)  
+**Period:** November 12, 2026 – November 26, 2026 (Milestones: Dataset Verification to Production MLOps)  
 **Author:** Rohit (ML Engineering & Hyperspectral Remote Sensing Lead)  
 **Working Branch:** `Rohit-EDA-Analysis`  
 **Status:** Completed, Validated & Production Deployed  
@@ -14,16 +14,16 @@ The **TerraSpectra** research program was launched to address the fundamental li
 Across **ten intensive engineering milestones (Days 1 to 10)**, TerraSpectra developed a continuous, physics-grounded, and explainable hyperspectral artificial intelligence framework spanning 200 contiguous spectral bands ($400-2450\text{ nm}$).
 
 ### Core Achievements Across the 10-Day Program:
-1. **Sensor Radiometry & Benchmark Acquisition (Day 1):** Rigorous benchmarking establishing airborne NASA AVIRIS Indian Pines ($145 \times 145 \times 200$, $20\text{ m}$ GSD) and Salinas Valley ($512 \times 217 \times 204$, $3.7\text{ m}$ GSD) as dual standards for staple crop disease and phenological stress.
-2. **Structural Tensor Calibration & The Spatial Leakage Proof (Day 2):** Radiometric float scaling ($\rho \in [0, 1]$), removal of atmospheric water vapor bands ($104-108, 150-163, 220$), 3D patch extraction ($k \in \{5, 9, 13\}$), and empirical proof that naive random pixel splits induce $>88\%$ patch overlap between train and test sets due to Tobler's First Law of Geography. Formulation of **Spatial Disjoint Parcel Splitting** via 8-connectivity segmentation.
-3. **Biophysical Indices & Classical Generalization Cliff (Day 3):** Mathematical formulation of 8 diagnostic narrow-band indices ($\text{NDVI}, \text{NDRE}, \text{PRI}, \text{WBI}, \text{MSI}, \text{CRI}_1, \text{MCARI}, \text{SAVI}$) and discovery of the **Generalization Cliff**: classical ML (RF, SVM, KNN) suffers a $-48.7\%$ absolute accuracy collapse when deployed on unseen field parcels.
-4. **Spatial-Spectral Volumetric Deep Learning (Day 4):** Optimization of 4 neural architectures (1D-CNN, 2D-CNN, 3D-CNN, and HybridSN 3D-2D CNN) on PCA-30 dimensional projections ($99.25\%$ variance retained). Confirmation that spatial-spectral CNNs suffer a catastrophic $-63.45\%$ generalization collapse on held-out parcels due to spatial boundary memorization.
-5. **Foundation Transformers & Self-Supervised Learning (Day 5):** Pre-training a **Hyperspectral Masked Autoencoder (HS-MAE)** with a heavy $70\%$ masking ratio on unlabeled agricultural acreage, restoring out-of-field generalization ($63.89\%$ OA, $+26.56\%$ over supervised HybridSN). Cross-scene domain adaptation via Correlation Alignment (CORAL).
-6. **Clinical Pathology Staging & Epidemic PDE Forecasting (Day 6):** Engineering the continuous biophysical Composite Disease Severity Index ($DSI \in [0, 1]$) and 4-tier clinical staging. Demonstrating that narrow-band Red Edge ($\text{NDRE}$) and Lagrangian $\text{REIP}$ blue shift detect pre-visual infections with **$\text{ROC-AUC} = 0.9750$** (while RGB indices fail at $\text{ROC-AUC} = 0.4532$). Deploying a 2D continuous Reaction-Diffusion PDE driven by microclimate parameters for 14-day spatiotemporal risk propagation.
-7. **Explainable AI (XAI), Precision Agronomic DSS & Deployment (Day 7):** Validating model decisions through **Integrated Gradients** and **TreeSHAP**, establishing formal **Economic Injury Level (EIL)** thresholds ($EIL = 0.563\text{ DSI}$, Action Threshold $AT = 0.394\text{ DSI}$), generating Variable-Rate Application (VRA) maps achieving a **$62.4\%$ reduction in chemical fungicide usage**, and delivering the end-to-end production inference pipeline.
-8. **Edge-AI Quantization, Sensor Robustness & Autonomous UAV Planning (Day 8):** Dynamic INT8 Quantization cutting memory footprint by **$43.1\%$** with $<0.08\%$ accuracy variation ($19.80\text{ }\mu\text{s/px}$ edge latency); stress testing against AWGN ($\text{SNR} \in [5, 40]\text{ dB}$), dead bands, and atmospheric haze; formulating an energy-aware Boustrophedon UAV mission covering $841\text{ ha}$ with dynamic altitude adaptation.
-9. **Agricultural Digital Twin & Multi-Scale Remote Sensing (Day 9):** Deep neural inversion network `Satellite2HyperNet` reconstructing 200 contiguous hyperspectral channels from 12 broad Sentinel-2 MSI bands ($\text{PSNR} = 36.86\text{ dB}$, $\text{SAM} = 2.15^\circ$); biophysical crop yield-loss simulation showing VRA limits unmanaged loss to $<5.54\%$ with **$+\$63,070.73\text{ USD}$ net farm gain**; Monte Carlo conformal scouting; and interactive Streamlit precision platform (`app/app.py`).
-10. **Multi-Temporal Phenological Progression, Real-Time FastAPI Microservice & MLOps Governance (Day 10):** Spatiotemporal phenology-coupled disease progression modeling across growth stages ($\text{V4} \to \text{R1} \to \text{R3} \to \text{R6}$); high-throughput asynchronous RESTful FastAPI microservice (`app/api.py`, median single-pixel latency $8.60\text{ ms}$, batch tile throughput $2,060\text{ px/s}$); MLOps Population Stability Index (PSI) and Wasserstein-1 sensor drift governance; and full-stack interactive dashboard expansion.
+1. **Sensor Radiometry & Benchmark Acquisition (Dataset Verification):** Rigorous benchmarking establishing airborne NASA AVIRIS Indian Pines ($145 \times 145 \times 200$, $20\text{ m}$ GSD) and Salinas Valley ($512 \times 217 \times 204$, $3.7\text{ m}$ GSD) as dual standards for staple crop disease and phenological stress.
+2. **Structural Tensor Calibration & The Spatial Leakage Proof (Structural Inspection):** Radiometric float scaling ($\rho \in [0, 1]$), removal of atmospheric water vapor bands ($104-108, 150-163, 220$), 3D patch extraction ($k \in \{5, 9, 13\}$), and empirical proof that naive random pixel splits induce $>88\%$ patch overlap between train and test sets due to Tobler's First Law of Geography. Formulation of **Spatial Disjoint Parcel Splitting** via 8-connectivity segmentation.
+3. **Biophysical Indices & Classical Generalization Cliff (Classical Baselines):** Mathematical formulation of 8 diagnostic narrow-band indices ($\text{NDVI}, \text{NDRE}, \text{PRI}, \text{WBI}, \text{MSI}, \text{CRI}_1, \text{MCARI}, \text{SAVI}$) and discovery of the **Generalization Cliff**: classical ML (RF, SVM, KNN) suffers a $-48.7\%$ absolute accuracy collapse when deployed on unseen field parcels.
+4. **Spatial-Spectral Volumetric Deep Learning (Deep Learning):** Optimization of 4 neural architectures (1D-CNN, 2D-CNN, 3D-CNN, and HybridSN 3D-2D CNN) on PCA-30 dimensional projections ($99.25\%$ variance retained). Confirmation that spatial-spectral CNNs suffer a catastrophic $-63.45\%$ generalization collapse on held-out parcels due to spatial boundary memorization.
+5. **Foundation Transformers & Self-Supervised Learning (Transformers & MAE):** Pre-training a **Hyperspectral Masked Autoencoder (HS-MAE)** with a heavy $70\%$ masking ratio on unlabeled agricultural acreage, restoring out-of-field generalization ($63.89\%$ OA, $+26.56\%$ over supervised HybridSN). Cross-scene domain adaptation via Correlation Alignment (CORAL).
+6. **Clinical Pathology Staging & Epidemic PDE Forecasting (Crop Pathology):** Engineering the continuous biophysical Composite Disease Severity Index ($DSI \in [0, 1]$) and 4-tier clinical staging. Demonstrating that narrow-band Red Edge ($\text{NDRE}$) and Lagrangian $\text{REIP}$ blue shift detect pre-visual infections with **$\text{ROC-AUC} = 0.9750$** (while RGB indices fail at $\text{ROC-AUC} = 0.4532$). Deploying a 2D continuous Reaction-Diffusion PDE driven by microclimate parameters for 14-day spatiotemporal risk propagation.
+7. **Explainable AI (XAI), Precision Agronomic DSS & Deployment (Decision Support):** Validating model decisions through **Integrated Gradients** and **TreeSHAP**, establishing formal **Economic Injury Level (EIL)** thresholds ($EIL = 0.563\text{ DSI}$, Action Threshold $AT = 0.394\text{ DSI}$), generating Variable-Rate Application (VRA) maps achieving a **$62.4\%$ reduction in chemical fungicide usage**, and delivering the end-to-end production inference pipeline.
+8. **Edge-AI Quantization, Sensor Robustness & Autonomous UAV Planning (Edge Optimization):** Dynamic INT8 Quantization cutting memory footprint by **$43.1\%$** with $<0.08\%$ accuracy variation ($19.80\text{ }\mu\text{s/px}$ edge latency); stress testing against AWGN ($\text{SNR} \in [5, 40]\text{ dB}$), dead bands, and atmospheric haze; formulating an energy-aware Boustrophedon UAV mission covering $841\text{ ha}$ with dynamic altitude adaptation.
+9. **Agricultural Digital Twin & Multi-Scale Remote Sensing (Digital Twin):** Deep neural inversion network `Satellite2HyperNet` reconstructing 200 contiguous hyperspectral channels from 12 broad Sentinel-2 MSI bands ($\text{PSNR} = 36.86\text{ dB}$, $\text{SAM} = 2.15^\circ$); biophysical crop yield-loss simulation showing VRA limits unmanaged loss to $<5.54\%$ with **$+\$63,070.73\text{ USD}$ net farm gain**; Monte Carlo conformal scouting; and interactive Streamlit precision platform (`app/app.py`).
+10. **Multi-Temporal Phenological Progression, Real-Time FastAPI Microservice & MLOps Governance (Production MLOps):** Spatiotemporal phenology-coupled disease progression modeling across growth stages ($\text{V4} \to \text{R1} \to \text{R3} \to \text{R6}$); high-throughput asynchronous RESTful FastAPI microservice (`app/api.py`, median single-pixel latency $8.60\text{ ms}$, batch tile throughput $2,060\text{ px/s}$); MLOps Population Stability Index (PSI) and Wasserstein-1 sensor drift governance; and full-stack interactive dashboard expansion.
 
 ---
 
@@ -123,10 +123,10 @@ All 39 agricultural parcels were categorized and ranked by composite infection r
 
 ## 5. End-to-End Production Inference Engine
 
-The operational deployment module (`TerraSpectraInferenceEngine` in `scripts/day07_decision_support_and_xai.py`) exposes an automated, single-call pipeline for real-time aerial or satellite hyperspectral ingestion:
+The operational deployment module (`TerraSpectraInferenceEngine` in `scripts/decision_support_xai.py`) exposes an automated, single-call pipeline for real-time aerial or satellite hyperspectral ingestion:
 
 ```python
-from scripts.day07_decision_support_and_xai import TerraSpectraInferenceEngine
+from scripts.decision_support_xai import TerraSpectraInferenceEngine
 
 # Initialize production engine
 engine = TerraSpectraInferenceEngine(device="cpu")
@@ -155,43 +155,43 @@ Operational throughput benchmarks on standard CPU hardware:
 ```
 TerraSpectra2026/
 ├── app/
-│   ├── api.py                                           # Day 10: Real-Time High-Throughput FastAPI REST Microservice
-│   └── app.py                                           # Day 9-10: Production Streamlit Agricultural Digital Twin
+│   ├── api.py                                           # Production MLOps: Real-Time High-Throughput FastAPI REST Microservice
+│   └── app.py                                           # Digital Twin-10: Production Streamlit Agricultural Digital Twin
 ├── docs/
-│   ├── dataset_documentation.md                         # Day 1: Sensor & Benchmark Documentation
-│   ├── day02_structural_inspection_and_patching.md      # Day 2: Calibration & Spatial Leakage Audit
-│   ├── day03_spectral_indices_and_classical_baselines.md# Day 3: Biophysical Indices & Classical Baselines
-│   ├── day04_spatial_spectral_deep_learning.md          # Day 4: 1D/2D/3D CNNs & Deep Generalization Cliff
-│   ├── day05_transformers_and_self_supervised_learning.md# Day 5: HS-MAE, Transformers & CORAL Transfer
-│   ├── day06_crop_disease_detection_and_forecasting.md  # Day 6: Clinical Pathology, Early Warning & PDE
-│   ├── day07_decision_support_xai_and_deployment.md     # Day 7: Explainability, VRA DSS & Production Engine
-│   ├── day08_edge_optimization_and_mission_planning.md  # Day 8: Edge-AI INT8 Quantization & UAV Mission
-│   ├── day09_digital_twin_and_multiscale_fusion.md      # Day 9: Digital Twin, Satellite Super-Res & Yield
-│   └── day10_multitemporal_forecasting_and_production_mlops.md # Day 10: Multi-Temporal Forecasting & MLOps
+│   ├── dataset_documentation.md                         # Dataset Verification: Sensor & Benchmark Documentation
+│   ├── structural_inspection_patching.md      # Structural Inspection: Calibration & Spatial Leakage Audit
+│   ├── spectral_indices_classical_baselines.md# Classical Baselines: Biophysical Indices & Classical Baselines
+│   ├── spatial_spectral_deep_learning.md          # Deep Learning: 1D/2D/3D CNNs & Deep Generalization Cliff
+│   ├── transformers_self_supervised_learning.md# Transformers & MAE: HS-MAE, Transformers & CORAL Transfer
+│   ├── crop_disease_detection_forecasting.md  # Crop Pathology: Clinical Pathology, Early Warning & PDE
+│   ├── decision_support_xai_deployment.md     # Decision Support: Explainability, VRA DSS & Production Engine
+│   ├── edge_optimization_mission_planning.md  # Edge Optimization: Edge-AI INT8 Quantization & UAV Mission
+│   ├── digital_twin_multiscale_fusion.md      # Digital Twin: Digital Twin, Satellite Super-Res & Yield
+│   └── multitemporal_forecasting_mlops.md # Production MLOps: Multi-Temporal Forecasting & MLOps
 ├── notebooks/
-│   ├── 01_dataset_exploration.ipynb ... 07_decision_support_xai_and_deployment.ipynb
-│   ├── 08_edge_optimization_and_mission_planning.ipynb
-│   ├── 09_digital_twin_and_multiscale_fusion.ipynb
-│   └── 10_multitemporal_forecasting_and_production_mlops.ipynb
+│   ├── dataset_exploration.ipynb ... decision_support_xai_deployment.ipynb
+│   ├── edge_optimization_mission_planning.ipynb
+│   ├── digital_twin_multiscale_fusion.ipynb
+│   └── multitemporal_forecasting_mlops.ipynb
 ├── scripts/
-│   ├── day01_dataset_verification.py ... day07_decision_support_and_xai.py
-│   ├── day08_edge_optimization_and_mission_planning.py
-│   ├── day09_digital_twin_and_multiscale_fusion.py
-│   ├── day10_multitemporal_forecasting_and_production_mlops.py
+│   ├── dataset_verification.py ... decision_support_xai.py
+│   ├── edge_optimization_mission_planning.py
+│   ├── digital_twin_multiscale_fusion.py
+│   ├── multitemporal_forecasting_mlops.py
 │   └── generate_day01_notebook.py ... generate_day10_notebook.py
 ├── reports/
-│   ├── week01_writeup.md                                # Days 1 - 3 Summary
-│   ├── week02_writeup.md                                # Days 4 - 6 Summary
-│   ├── week03_writeup.md                                # Days 7 - 9 Summary
+│   ├── exploratory_data_analysis.md                                # Days 1 - 3 Summary
+│   ├── deep_learning_pathology_report.md                                # Days 4 - 6 Summary
+│   ├── edge_deployment_digital_twin_report.md                                # Days 7 - 9 Summary
 │   ├── capstone_research_writeup.md                     # Days 1 - 10 Grand Research Synthesis
 │   └── figures/
 │       ├── day01_*.png ... day07_*.png (28 publication figures)
 │       ├── day08_*.png (4 figures: Quantization, Noise, UAV Mission, Telemetry)
 │       ├── day09_*.png (4 figures: Super-Resolution, Yield Impact, Uncertainty, Twin)
-│       ├── day10_multitemporal_phenology_and_disease_forecasting.png
-│       ├── day10_fastapi_production_microservice_architecture.png
-│       ├── day10_mlops_sensor_drift_and_model_governance.png
-│       └── day10_grand_10day_capstone_synthesis_and_roi.png
+│       ├── multitemporal_phenology_and_disease_forecasting.png
+│       ├── fastapi_production_microservice_architecture.png
+│       ├── mlops_sensor_drift_and_model_governance.png
+│       └── capstone_synthesis_and_roi.png
 └── data/processed/
     ├── day08_*.json / .csv (Edge benchmarks & 645 UAV waypoints)
     ├── day09_*.json / .csv (Super-res metrics & 39-parcel yield simulation)
@@ -209,4 +209,4 @@ Over 10 intensive engineering milestones, TerraSpectra has systematically unifie
 - **Sustainable Precision Impact:** Decreased active chemical fungicide volume by **$62.4\%$**, saved **$\$63,070.73\text{ USD}$** across $409\text{ ha}$, and delivered sub-10ms edge-AI inference for real-time autonomous tractor sprayers and drone fleets.
 - **Production MLOps Governance & Multi-Temporal Serving:** Built high-throughput asynchronous REST microservices (`app/api.py`, median single-pixel latency $8.60\text{ ms}$, batch tile throughput $2,060\text{ px/s}$), Population Stability Index (PSI) drift monitoring, and multi-temporal phenological progression forecasting.
 
-**TerraSpectra — Seeing Beyond the Visible, Understanding Crop Health.** 🌱
+**TerraSpectra — Seeing Beyond the Visible, Understanding Crop Health.** 
