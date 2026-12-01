@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terraspectra-digital-twin
+  namespace: terraspectra
+  labels:
+    app: terraspectra-digital-twin
+    tier: frontend-dashboard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: terraspectra-digital-twin
+  template:
+    metadata:
+      labels:
+        app: terraspectra-digital-twin
+    spec:
+      containers:
+        - name: digital-twin
+          image: terraspectra/digital-twin:11.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["streamlit", "run", "app/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+          ports:
+            - containerPort: 8501
+              name: http
+          env:
+            - name: API_URL
+              value: "http://terraspectra-api-service.terraspectra.svc.cluster.local:8000"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1.5Gi"
+          livenessProbe:
+            tcpSocket:
+              port: 8501
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          readinessProbe:
+            tcpSocket:
+              port: 8501
+            initialDelaySeconds: 15
+            periodSeconds: 10

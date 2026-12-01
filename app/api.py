@@ -4,16 +4,51 @@ import os
 import json
 import time
 import math
+from contextlib import asynccontextmanager
 import numpy as np
 import scipy.io as sio
 from typing import List, Dict, Optional, Tuple, Any
 from fastapi import FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
+
+try:
+    from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+    PROMETHEUS_AVAILABLE = True
+except ImportError:
+    PROMETHEUS_AVAILABLE = False
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RAW_DATA_DIR = os.path.join(BASE_DIR, "data", "raw")
 PROC_DATA_DIR = os.path.join(BASE_DIR, "data", "processed")
+
+if PROMETHEUS_AVAILABLE:
+    REQUEST_COUNT = Counter(
+        "terraspectra_http_requests_total",
+        "Total HTTP requests handled by TerraSpectra API",
+        ["endpoint", "method"]
+    )
+    INFERENCE_LATENCY = Histogram(
+        "terraspectra_inference_duration_seconds",
+        "Hyperspectral inference latency seconds",
+        ["endpoint"]
+    )
+    PROCESSED_PIXELS = Counter(
+        "terraspectra_processed_pixels_total",
+        "Total hyperspectral pixels processed by TerraSpectra"
+    )
+    DRIFT_AUDIT_COUNT = Counter(
+        "terraspectra_drift_audits_total",
+        "Total MLOps sensor drift audits performed",
+        ["status"]
+    )
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Lifespan context manager replacing deprecated startup/shutdown events."""
+    load_server_cache()
+    yield
 
 app = FastAPI(
     title="TerraSpectra Precision Agricultural Remote Sensing & DSS API",
@@ -25,7 +60,8 @@ app = FastAPI(
     ),
     version="10.0.0",
     docs_url="/docs",
-    redoc_url="/redoc"
+    redoc_url="/redoc",
+    lifespan=lifespan
 )
 
 app.add_middleware(
@@ -94,15 +130,11 @@ def load_server_cache():
     except Exception as e:
         DATA_CACHE["error"] = str(e)
 
-@app.on_event("startup")
-def startup_event():
-    load_server_cache()
-
 class HealthResponse(BaseModel):
-    status: str = Field(..., example="healthy")
-    version: str = Field(..., example="10.0.0")
-    uptime_seconds: float = Field(..., example=124.5)
-    hardware_target: str = Field(..., example="CPU/INT8 Quantized Edge Engine")
+    status: str = Field(..., json_schema_extra={"example": "healthy"})
+    version: str = Field(..., json_schema_extra={"example": "10.0.0"})
+    uptime_seconds: float = Field(..., json_schema_extra={"example": 124.5})
+    hardware_target: str = Field(..., json_schema_extra={"example": "CPU/INT8 Quantized Edge Engine"})
     models_loaded: List[str]
     dataset_cached: bool
 
@@ -152,8 +184,8 @@ class BatchInferenceResponse(BaseModel):
     results: List[Dict[str, Any]]
 
 class TrajectoryForecastRequest(BaseModel):
-    initial_dsi: float = Field(..., ge=0.0, le=1.0, example=0.35)
-    days_ahead: int = Field(28, ge=7, le=56, example=28)
+    initial_dsi: float = Field(..., ge=0.0, le=1.0, json_schema_extra={"example": 0.35})
+    days_ahead: int = Field(28, ge=7, le=56, json_schema_extra={"example": 28})
     intervention_day: Optional[int] = Field(None, description="Day of VRA chemical treatment (None for unchecked epidemic)")
     daily_gdd: float = Field(12.5, description="Growing Degree Days per day (°C-day)")
     mean_vpd_kpa: float = Field(1.6, description="Vapor Pressure Deficit (kPa)")
@@ -344,6 +376,11 @@ def predict_single_pixel(req: PixelInferenceRequest):
     latency_ms = (time.perf_counter() - t0) * 1000.0
     safety_audit = bool(0.0 <= vra_dosage <= 3.0 and ci_95[0] <= dsi <= ci_95[1])
 
+    if PROMETHEUS_AVAILABLE:
+        REQUEST_COUNT.labels(endpoint="/predict/pixel", method="POST").inc()
+        PROCESSED_PIXELS.inc()
+        INFERENCE_LATENCY.labels(endpoint="/predict/pixel").observe(latency_ms / 1000.0)
+
     return PixelInferenceResponse(
         predicted_stage_id=stage_id,
         predicted_stage_name=DISEASE_STAGES[stage_id],
@@ -401,6 +438,11 @@ def predict_batch_pixels(req: BatchInferenceRequest):
 
     tot_time_us = (time.perf_counter() - t0) * 1_000_000.0
     mean_lat_us = tot_time_us / max(len(results), 1)
+
+    if PROMETHEUS_AVAILABLE:
+        REQUEST_COUNT.labels(endpoint="/predict/batch", method="POST").inc()
+        PROCESSED_PIXELS.inc(len(results))
+        INFERENCE_LATENCY.labels(endpoint="/predict/batch").observe(tot_time_us / 1_000_000.0)
 
     return BatchInferenceResponse(
         total_pixels_processed=len(results),
@@ -577,6 +619,11 @@ def audit_sensor_drift(req: DriftAuditRequest):
         recal = True
         gov_status = "FAILED: Model Invalidation Alert"
 
+    if PROMETHEUS_AVAILABLE:
+        status_key = "STABLE" if mean_psi < 0.10 else ("MODERATE" if mean_psi < 0.25 else "CRITICAL")
+        REQUEST_COUNT.labels(endpoint="/governance/drift-audit", method="POST").inc()
+        DRIFT_AUDIT_COUNT.labels(status=status_key).inc()
+
     return DriftAuditResponse(
         mean_psi=round(mean_psi, 4),
         max_psi=round(max_psi, 4),
@@ -585,3 +632,13 @@ def audit_sensor_drift(req: DriftAuditRequest):
         recalibration_required=recal,
         governance_status=gov_status
     )
+
+@app.get("/metrics", tags=["Observability"])
+def get_prometheus_metrics():
+    """
+    Prometheus exposition endpoint for scraping cluster/edge telemetry and MLOps metrics.
+    """
+    if not PROMETHEUS_AVAILABLE:
+        return Response(content="# prometheus_client not available\n", media_type="text/plain")
+    return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
+

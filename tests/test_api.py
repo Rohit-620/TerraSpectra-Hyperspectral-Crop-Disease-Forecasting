@@ -71,3 +71,8 @@ def test_drift_audit():
     data = response.json()
     assert "mean_psi" in data
     assert "governance_status" in data
+
+def test_metrics_endpoint():
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert "terraspectra" in response.text
