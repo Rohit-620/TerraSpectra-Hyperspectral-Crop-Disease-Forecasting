@@ -27,6 +27,20 @@ from app.api import (
 from scripts.multitemporal_forecasting_mlops import simulate_multitemporal_progression
 
 
+def _synthetic_vegetation_spectrum(wavelengths: np.ndarray) -> np.ndarray:
+    """Generates a physically grounded VIS-NIR-SWIR baseline canopy spectrum."""
+    spec = np.where(
+        wavelengths < 690.0,
+        0.06 + 0.03 * np.exp(-((wavelengths - 550.0) / 45.0) ** 2),
+        np.where(
+            wavelengths < 1300.0,
+            0.44 - 0.06 * ((wavelengths - 700.0) / 600.0),
+            0.18 + 0.05 * np.exp(-((wavelengths - 1650.0) / 220.0) ** 2),
+        ),
+    )
+    return np.clip(spec.astype(np.float32), 0.01, 0.99)
+
+
 def cmd_inspect(args):
     """Inspects hyperspectral data files and prints sensor radiometry status."""
     mat_path = os.path.join(RAW_DATA_DIR, "Indian_pines_corrected.mat")
@@ -60,25 +74,29 @@ def cmd_inspect(args):
 def cmd_diagnose(args):
     """Diagnoses a single pixel spectrum or coordinate in the Indian Pines scene."""
     mat_path = os.path.join(RAW_DATA_DIR, "Indian_pines_corrected.mat")
-    if not os.path.exists(mat_path):
-        print(f"Error: Raw dataset not found at {mat_path}", file=sys.stderr)
-        return None
+    if os.path.exists(mat_path):
+        cube_raw = sio.loadmat(mat_path)["indian_pines_corrected"].astype(np.float32)
+        cube_refl = np.clip(cube_raw / 10000.0, 0.0, 1.0)
+        H, W, B = cube_refl.shape
+        x = max(0, min(W - 1, args.x))
+        y = max(0, min(H - 1, args.y))
+        spec = cube_refl[y, x, :]
+        wavelengths = np.linspace(400.0, 2400.0, B)
+        data_source = "indian_pines_raw"
+    else:
+        x = max(0, min(144, args.x))
+        y = max(0, min(144, args.y))
+        wavelengths = np.linspace(400.0, 2400.0, 200)
+        spec = _synthetic_vegetation_spectrum(wavelengths)
+        data_source = "synthetic_calibration"
 
-    cube_raw = sio.loadmat(mat_path)["indian_pines_corrected"].astype(np.float32)
-    cube_refl = np.clip(cube_raw / 10000.0, 0.0, 1.0)
-    H, W, B = cube_refl.shape
-
-    x = max(0, min(W - 1, args.x))
-    y = max(0, min(H - 1, args.y))
-    spec = cube_refl[y, x, :]
-
-    wavelengths = np.linspace(400.0, 2400.0, B)
     indices = compute_spectral_indices_vector(spec, wavelengths)
     dsi, stage_id, ci_95, dosage = compute_composite_dsi_from_indices(indices)
 
     result = {
         "coordinate": [x, y],
         "crop_type": args.crop,
+        "data_source": data_source,
         "disease_severity_index": round(dsi, 4),
         "stage_id": stage_id,
         "stage_name": DISEASE_STAGES[stage_id],
@@ -151,7 +169,8 @@ def cmd_drift_audit(args):
         cube_refl = np.clip(cube_raw / 10000.0, 0.0, 1.0)
         base_spectrum = np.mean(cube_refl, axis=(0, 1))
     else:
-        base_spectrum = np.full(200, 0.25, dtype=np.float32)
+        wavelengths = np.linspace(400.0, 2400.0, 200)
+        base_spectrum = _synthetic_vegetation_spectrum(wavelengths)
 
     # Simulate batch spectrum with optional drift shift
     shift = args.drift_shift
