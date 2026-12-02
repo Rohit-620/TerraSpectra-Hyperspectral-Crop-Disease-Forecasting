@@ -1,0 +1,161 @@
+{
+  "tensors": {
+    "indian_pines_raw": {
+      "name": "Indian Pines Raw (220 bands)",
+      "shape": [
+        145,
+        145,
+        220
+      ],
+      "dtype": "uint16",
+      "total_elements": 4625500,
+      "nan_count": 0,
+      "inf_count": 0,
+      "negative_count": 0,
+      "zero_count": 0,
+      "min": 955.0,
+      "max": 9604.0,
+      "mean": 2503.4383,
+      "std": 1589.629
+    },
+    "indian_pines_corrected": {
+      "name": "Indian Pines Corrected (200 bands)",
+      "shape": [
+        145,
+        145,
+        200
+      ],
+      "dtype": "uint16",
+      "total_elements": 4205000,
+      "nan_count": 0,
+      "inf_count": 0,
+      "negative_count": 0,
+      "zero_count": 0,
+      "min": 955.0,
+      "max": 9604.0,
+      "mean": 2652.3891,
+      "std": 1592.3401
+    },
+    "indian_pines_gt": {
+      "name": "Indian Pines Ground Truth",
+      "shape": [
+        145,
+        145
+      ],
+      "dtype": "uint8",
+      "total_elements": 21025,
+      "nan_count": 0,
+      "inf_count": 0,
+      "negative_count": 0,
+      "zero_count": 10776,
+      "min": 0.0,
+      "max": 16.0,
+      "mean": 4.2249,
+      "std": 5.2818
+    },
+    "salinas_corrected": {
+      "name": "Salinas Corrected (204 bands)",
+      "shape": [
+        512,
+        217,
+        204
+      ],
+      "dtype": "int16",
+      "total_elements": 22665216,
+      "nan_count": 0,
+      "inf_count": 0,
+      "negative_count": 5304,
+      "zero_count": 8448,
+      "min": -11.0,
+      "max": 9207.0,
+      "mean": 1196.4004,
+      "std": 1098.4005,
+      "negative_band_indices_0based": [
+        28,
+        95,
+        106,
+        107,
+        146,
+        147,
+        148,
+        149,
+        154,
+        185,
+        190,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "negative_affected_band_count": 23
+    },
+    "salinas_gt": {
+      "name": "Salinas Ground Truth",
+      "shape": [
+        512,
+        217
+      ],
+      "dtype": "uint8",
+      "total_elements": 111104,
+      "nan_count": 0,
+      "inf_count": 0,
+      "negative_count": 0,
+      "zero_count": 56975,
+      "min": 0.0,
+      "max": 16.0,
+      "mean": 4.1549,
+      "std": 5.1481
+    }
+  },
+  "indian_pines_summary": {
+    "labeled_pixels": 10249,
+    "background_pixels": 10776,
+    "num_classes": 16,
+    "class_imbalance_ratio": 122.75,
+    "total_8conn_per_class_parcels": 42,
+    "classes_with_ge_3_parcels": 8,
+    "classes_needing_spatial_subblocking": [
+      "Alfalfa",
+      "Corn",
+      "Grass-pasture-mowed",
+      "Hay-windrowed",
+      "Oats",
+      "Wheat",
+      "Buildings-Grass-Trees-Drives",
+      "Stone-Steel-Towers"
+    ]
+  },
+  "salinas_summary": {
+    "labeled_pixels": 54129,
+    "background_pixels": 56975,
+    "num_classes": 16,
+    "class_imbalance_ratio": 12.3,
+    "total_8conn_per_class_parcels": 25,
+    "classes_with_ge_3_parcels": 4,
+    "classes_needing_spatial_subblocking": [
+      "Brocoli_green_weeds_1",
+      "Brocoli_green_weeds_2",
+      "Fallow",
+      "Grapes_untrained",
+      "Soil_vinyard_develop",
+      "Corn_senesced_green_weeds",
+      "Lettuce_romaine_4wk",
+      "Lettuce_romaine_5wk",
+      "Lettuce_romaine_6wk",
+      "Lettuce_romaine_7wk",
+      "Vinyard_untrained",
+      "Vinyard_vertical_trellis"
+    ]
+  },
+  "scientific_limitations": [
+    "Single-date airborne AVIRIS acquisitions (Indian Pines: June 1992; Salinas: October 1998); no multi-temporal series.",
+    "Ground-truth labels represent crop types, tillage regimes, and phenology/weed classes; no verified pathogen or disease ground truth.",
+    "No embedded geospatial coordinate reference system (CRS) or latitude/longitude georeferencing in .mat files.",
+    "Extreme class imbalance in Indian Pines (122.75:1 max/min pixel ratio) and single-parcel classes require spatial sub-block splitting to avoid missing classes during 3-way evaluation."
+  ]
+}

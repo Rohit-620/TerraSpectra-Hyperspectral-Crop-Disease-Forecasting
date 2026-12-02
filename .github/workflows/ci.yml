@@ -32,9 +32,9 @@ jobs:
       - name: Run Flake8 Code Inspection
         run: |
           # stop the build if there are Python syntax errors or undefined names
-          flake8 app scripts tests --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 src app scripts tests --count --select=E9,F63,F7,F82 --show-source --statistics
           # exit-zero treats all errors as warnings. Max line length 127
-          flake8 app scripts tests --count --exit-zero --max-complexity=15 --max-line-length=127 --statistics
+          flake8 src app scripts tests --count --exit-zero --max-complexity=15 --max-line-length=127 --statistics
 
   test:
     name: Unit & Pipeline Verification Tests
@@ -57,7 +57,7 @@ jobs:
 
       - name: Run Pytest Test Suite with Coverage
         run: |
-          pytest tests/ --cov=app --cov=scripts --cov-report=xml --cov-report=term-missing -v
+          pytest tests/ --cov=src --cov=app --cov=scripts --cov-report=xml --cov-report=term-missing -v
 
   docker-build:
     name: Container Build & Verification

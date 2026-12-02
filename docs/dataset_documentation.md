@@ -112,7 +112,7 @@ The scene encompasses 16 verified classes:
 | **13** | Wheat | 205 | 0.98% | 2.00% | Winter wheat canopy |
 | **14** | Woods | 1,265 | 6.02% | 12.34% | Dense forest canopy |
 | **15** | Buildings-Grass-Trees-Drives | 386 | 1.84% | 3.77% | Mixed urban/farmstead vegetation |
-| **16** | Stone-Steel-Towers | 95 | 0.45% | 0.93% | Anthropogenic structures (man-made non-veg) |
+| **16** | Stone-Steel-Towers | 93 | 0.44% | 0.91% | Anthropogenic structures (man-made non-veg) |
 
 ### 5.2. Salinas Valley Classes (Phenology & Senescence Focus)
 The Salinas dataset provides direct proxies for crop stress and growth stages:
@@ -148,6 +148,31 @@ The following verified artifacts were produced and registered in the project wor
 - **High-Resolution Figures (`reports/figures/`):**
   - `sensor_comparison.png`: Comparison of spaceborne (Hyperion, PRISMA, EnMAP) and airborne sensors.
   - `indian_pines_classes.png`: Class sample frequency distribution.
+  - `data_quality_and_parcel_coverage.png`: Per-class pixel counts vs. 8-connected parcel coverage audit.
+
+---
+
+## 8. Data Quality, Parcel Coverage & Licensing Audit
+
+### 8.1. Dataset Sources & Public Research Usage
+- **AVIRIS Indian Pines & Salinas Valley:** Publicly distributed hyperspectral remote sensing benchmarks originally acquired by NASA/JPL's Airborne Visible/Infrared Imaging Spectrometer (AVIRIS) and hosted for academic/benchmarking research by the Computational Intelligence Group at the University of the Basque Country (EHU/UPV `ehu.eus/ccwintco`) and mirrored on Hugging Face (`danaroth/indian_pines`, `danaroth/salinas`).
+
+### 8.2. Verified Tensor & Radiometric Quality (`data/processed/data_quality_audit.json`)
+- **Indian Pines Raw (`145×145×220`, `uint16`):** 0 NaNs, 0 Infs, 0 negatives, min `955.0`, max `9604.0`, mean `2503.4383`.
+- **Indian Pines Corrected (`145×145×200`, `uint16`):** 0 NaNs, 0 Infs, 0 negatives, min `955.0`, max `9604.0`, mean `2652.3891`.
+- **Salinas Corrected (`512×217×204`, `int16`):** 0 NaNs, 0 Infs, **5,304 negative DN values** across 23 bands (`min = -11.0`, `max = 9207.0`, `mean = 1196.4004`), and `8,448` zero values. Radiometric normalization must clip scaled reflectance `np.clip(DN / 10000.0, 0.0, 1.0)` so negative sensor dark-current artifacts do not distort downstream indices or log transforms.
+
+### 8.3. True Per-Class Connected Parcel Audit (`data/processed/indian_pines_parcel_audit.csv`)
+- **Critical Finding:** Auditing 8-connectivity *per class* (rather than across the combined `gt > 0` mask) reveals **42 class-pure parcels** in Indian Pines, and **8 out of 16 classes have fewer than 3 connected parcels**:
+  - Single-parcel classes (`parcels_8conn = 1`): `Alfalfa` (46 px), `Corn` (237 px), `Grass-pasture-mowed` (28 px), `Hay-windrowed` (478 px), `Oats` (20 px), `Wheat` (205 px), `Stone-Steel-Towers` (93 px).
+  - Two-parcel class (`parcels_8conn = 2`): `Buildings-Grass-Trees-Drives` (386 px).
+- **Implication for Days 14–17:** A naive parcel-only split silently drops up to half the classes from training or test evaluation. Multi-parcel classes (`>= 3` parcels) will use intact parcel splits, while single/two-parcel classes will use contiguous spatial sub-blocking with non-overlapping row/column partitions so all 16 classes appear across Train, Validation, and Test without random pixel interleaving.
+
+### 8.4. Explicit Scientific Limitations
+1. **No Verified Disease/Pathogen Labels:** Ground truth represents land cover, crop type, tillage, and phenology/weed classes—not field-verified fungal or bacterial infections.
+2. **Single-Date Acquisitions:** Indian Pines (June 1992) and Salinas (October 1998) are single-snapshot scenes with no longitudinal temporal ground truth for disease progression forecasting.
+3. **No Embedded Geospatial CRS:** The `.mat` cubes contain pixel grid coordinates `(row, col)` without latitude/longitude georeferencing.
+4. **No Paired Satellite Imagery:** No real Sentinel-2 or PRISMA/EnMAP acquisitions are included in `data/raw/`.
   - `salinas_classes.png`: Salinas phenology and crop condition distribution.
   - `hyperspectral_cube_preview.png`: 4-panel false-color composite and ground-truth spatial maps.
 - **Notebooks:**

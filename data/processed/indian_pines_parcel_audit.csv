@@ -1,0 +1,17 @@
+dataset,class_id,class_name,pixel_count,pct_of_labeled,parcels_4conn,parcels_8conn,largest_parcel_px,smallest_parcel_px,split_feasibility
+Indian Pines,1,Alfalfa,46,0.45,1,1,46,46,Single-parcel (needs spatial strip sub-blocking)
+Indian Pines,2,Corn-notill,1428,13.93,6,6,629,80,3-way Disjoint Parcel Split
+Indian Pines,3,Corn-mintill,830,8.1,5,5,270,79,3-way Disjoint Parcel Split
+Indian Pines,4,Corn,237,2.31,1,1,237,237,Single-parcel (needs spatial strip sub-blocking)
+Indian Pines,5,Grass-pasture,483,4.71,4,4,318,18,3-way Disjoint Parcel Split
+Indian Pines,6,Grass-trees,730,7.12,4,3,270,222,3-way Disjoint Parcel Split
+Indian Pines,7,Grass-pasture-mowed,28,0.27,1,1,28,28,Single-parcel (needs spatial strip sub-blocking)
+Indian Pines,8,Hay-windrowed,478,4.66,1,1,478,478,Single-parcel (needs spatial strip sub-blocking)
+Indian Pines,9,Oats,20,0.2,1,1,20,20,Single-parcel (needs spatial strip sub-blocking)
+Indian Pines,10,Soybean-notill,972,9.48,4,4,741,60,3-way Disjoint Parcel Split
+Indian Pines,11,Soybean-mintill,2455,23.95,5,5,1082,33,3-way Disjoint Parcel Split
+Indian Pines,12,Soybean-clean,593,5.79,3,3,256,147,3-way Disjoint Parcel Split
+Indian Pines,13,Wheat,205,2.0,1,1,205,205,Single-parcel (needs spatial strip sub-blocking)
+Indian Pines,14,Woods,1265,12.34,3,3,904,120,3-way Disjoint Parcel Split
+Indian Pines,15,Buildings-Grass-Trees-Drives,386,3.77,2,2,297,89,2-parcel (needs spatial sub-block for 3-way)
+Indian Pines,16,Stone-Steel-Towers,93,0.91,1,1,93,93,Single-parcel (needs spatial strip sub-blocking)

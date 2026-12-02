@@ -32,7 +32,7 @@ Unlike conventional RGB imaging, hyperspectral imaging captures narrow, contiguo
 | **Edge Optimization & Drone Mission Planning** | Dynamic INT8 quantization, sensor noise robustness testing, Boustrophedon autonomous UAV flight path generation, GeoJSON export. | [docs/edge_optimization_mission_planning.md](file:///d:/TerraSpectra2026/docs/edge_optimization_mission_planning.md)<br>[notebooks/edge_optimization_mission_planning.ipynb](file:///d:/TerraSpectra2026/notebooks/edge_optimization_mission_planning.ipynb) |
 | **Digital Twin & Multiscale Fusion** | Satellite-to-hyperspectral super-resolution (Satellite2HyperNet), Radiation-Use Efficiency crop yield loss modeling, conformal scouting route optimization, Streamlit dashboard. | [docs/digital_twin_multiscale_fusion.md](file:///d:/TerraSpectra2026/docs/digital_twin_multiscale_fusion.md)<br>[notebooks/digital_twin_multiscale_fusion.ipynb](file:///d:/TerraSpectra2026/notebooks/digital_twin_multiscale_fusion.ipynb) |
 | **Production Microservice & MLOps Governance** | Phenology-coupled progression modeling, asynchronous RESTful FastAPI microservice, Population Stability Index (PSI) drift monitoring. | [docs/multitemporal_forecasting_mlops.md](file:///d:/TerraSpectra2026/docs/multitemporal_forecasting_mlops.md)<br>[notebooks/multitemporal_forecasting_mlops.ipynb](file:///d:/TerraSpectra2026/notebooks/multitemporal_forecasting_mlops.ipynb) |
-| **Production Containerization & Orchestration** | Hardened multi-stage Docker containerization, multi-service Docker Compose, Kubernetes cloud/edge manifests (HPA), Prometheus observability, and GitHub Actions CI/CD automation. | [docs/production_deployment_release.md](file:///d:/TerraSpectra2026/docs/production_deployment_release.md)<br>[RELEASE_CANDIDATE.md](file:///d:/TerraSpectra2026/RELEASE_CANDIDATE.md) |
+| **Production Containerization & Orchestration** | Hardened multi-stage Docker containerization, multi-service Docker Compose, Kubernetes cloud/edge manifests (HPA), Prometheus observability, and GitHub Actions CI/CD automation. | [docs/production_deployment_release.md](file:///d:/TerraSpectra2026/docs/production_deployment_release.md) |
 
 ## Technical Stack
 
@@ -68,6 +68,9 @@ TerraSpectra2026/
 │   └── prometheus/
 │       └── prometheus.yml
 ├── docs/
+│   ├── PROJECT_AUDIT.md
+│   ├── PROJECT_PROGRESS.md
+│   ├── REMAINING_15_DAY_PLAN.md
 │   ├── crop_disease_detection_forecasting.md
 │   ├── dataset_documentation.md
 │   ├── decision_support_xai_deployment.md
@@ -79,6 +82,7 @@ TerraSpectra2026/
 │   ├── spectral_indices_classical_baselines.md
 │   ├── structural_inspection_patching.md
 │   └── transformers_self_supervised_learning.md
+├── models/
 ├── notebooks/
 │   ├── crop_disease_detection_forecasting.ipynb
 │   ├── dataset_exploration.ipynb
@@ -109,6 +113,8 @@ TerraSpectra2026/
 │   ├── spectral_indices_classical_baselines.py
 │   ├── structural_inspection_patching.py
 │   └── transformers_mae_transfer.py
+├── src/
+│   └── terraspectra/
 ├── tests/
 │   ├── conftest.py
 │   ├── test_api.py
@@ -118,7 +124,7 @@ TerraSpectra2026/
 ├── .dockerignore
 ├── Dockerfile
 ├── docker-compose.yml
-├── RELEASE_CANDIDATE.md
+├── pyproject.toml
 ├── requirements.txt
 └── requirements-dev.txt
 ```
