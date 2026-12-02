@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: terraspectra-digital-twin-service
+  namespace: terraspectra
+  labels:
+    app: terraspectra-digital-twin
+spec:
+  type: LoadBalancer
+  selector:
+    app: terraspectra-digital-twin
+  ports:
+    - name: http
+      port: 8501
+      targetPort: 8501
+      protocol: TCP

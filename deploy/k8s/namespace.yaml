@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: terraspectra
+  labels:
+    app.kubernetes.io/name: terraspectra
+    app.kubernetes.io/part-of: precision-agriculture

@@ -1,0 +1,79 @@
+name: TerraSpectra CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - Rohit-EDA-Analysis
+  pull_request:
+    branches:
+      - main
+      - Rohit-EDA-Analysis
+
+jobs:
+  lint:
+    name: Code Quality & Linting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install Linting Tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8
+
+      - name: Run Flake8 Code Inspection
+        run: |
+          # stop the build if there are Python syntax errors or undefined names
+          flake8 app scripts tests --count --select=E9,F63,F7,F82 --show-source --statistics
+          # exit-zero treats all errors as warnings. Max line length 127
+          flake8 app scripts tests --count --exit-zero --max-complexity=15 --max-line-length=127 --statistics
+
+  test:
+    name: Unit & Pipeline Verification Tests
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run Pytest Test Suite with Coverage
+        run: |
+          pytest tests/ --cov=app --cov=scripts --cov-report=xml --cov-report=term-missing -v
+
+  docker-build:
+    name: Container Build & Verification
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker Container Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: terraspectra/api:test
