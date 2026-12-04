@@ -1,0 +1,13 @@
+split_regime,model_key,display_name,feature_mode,train_oa,train_macro_f1,val_oa,val_aa,val_kappa,val_macro_f1,val_weighted_f1,test_oa,test_aa,test_kappa,test_macro_f1,test_weighted_f1,fit_time_seconds,test_ms_per_sample
+disjoint_parcel,random_forest_balanced,Random Forest (Balanced),raw_plus_indices,1.0,1.0,0.4826,0.5807,0.4027,0.5477,0.5017,0.3835,0.4646,0.307,0.4635,0.384,16.6628,0.1846
+disjoint_parcel,extra_trees_balanced,Extra Trees (Balanced),raw_plus_indices,1.0,1.0,0.4826,0.5875,0.4037,0.5424,0.4972,0.4069,0.5097,0.3316,0.4899,0.403,5.5079,0.3785
+disjoint_parcel,svm_rbf_balanced,SVM-RBF (Balanced),raw_plus_indices,0.971,0.9782,0.4719,0.5942,0.3996,0.5061,0.499,0.3406,0.5243,0.27,0.4482,0.3261,21.3164,2.6941
+disjoint_parcel,logistic_regression_balanced,Logistic Regression (Balanced),raw_plus_indices,0.9608,0.9741,0.4736,0.6218,0.406,0.504,0.5054,0.3223,0.5269,0.2564,0.3971,0.2975,327.0212,0.0043
+disjoint_parcel,knn_distance,"KNN (k=5, Distance)",raw_plus_indices,1.0,1.0,0.4657,0.4559,0.3774,0.4316,0.4915,0.3544,0.4422,0.275,0.4105,0.353,0.0063,0.2653
+disjoint_parcel,random_forest_unweighted,Random Forest (Unweighted),raw_plus_indices,1.0,1.0,0.4872,0.5488,0.4091,0.4955,0.5024,0.4141,0.5219,0.3419,0.5056,0.4085,17.093,0.3362
+random_stratified,random_forest_balanced,Random Forest (Balanced),raw_plus_indices,1.0,1.0,0.8673,0.8156,0.8479,0.8452,0.8655,0.8673,0.8478,0.8476,0.8707,0.8637,17.1342,0.2847
+random_stratified,extra_trees_balanced,Extra Trees (Balanced),raw_plus_indices,1.0,1.0,0.8766,0.8272,0.8586,0.8573,0.8747,0.8624,0.8583,0.842,0.8764,0.8585,5.9904,0.2186
+random_stratified,svm_rbf_balanced,SVM-RBF (Balanced),raw_plus_indices,0.908,0.9338,0.8771,0.881,0.8609,0.8745,0.8768,0.8673,0.8905,0.8501,0.8726,0.8674,51.2247,4.3457
+random_stratified,logistic_regression_balanced,Logistic Regression (Balanced),raw_plus_indices,0.8673,0.9131,0.8151,0.845,0.7914,0.8382,0.8155,0.8161,0.8642,0.793,0.8464,0.8165,318.2743,0.0048
+random_stratified,knn_distance,"KNN (k=5, Distance)",raw_plus_indices,1.0,1.0,0.7693,0.7124,0.7349,0.7295,0.7638,0.7654,0.6957,0.7304,0.7098,0.7564,0.0076,0.2219
+random_stratified,random_forest_unweighted,Random Forest (Unweighted),raw_plus_indices,1.0,1.0,0.8751,0.81,0.857,0.8443,0.874,0.8693,0.8484,0.85,0.873,0.8665,14.2078,0.2357

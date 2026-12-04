@@ -1,0 +1,291 @@
+{
+  "dataset": "Indian Pines Corrected (145x145x200)",
+  "split_name": "disjoint_parcel_3way",
+  "feature_pipeline_filename": "feature_pipeline.joblib",
+  "feature_pipeline_config": {
+    "mode": "raw_plus_indices",
+    "n_features_in": 200,
+    "n_features_out": 210,
+    "pca_components": null,
+    "top_k": null,
+    "band_selection_method": null,
+    "random_state": 42
+  },
+  "class_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "class_names": {
+    "1": "Alfalfa",
+    "2": "Corn-notill",
+    "3": "Corn-mintill",
+    "4": "Corn",
+    "5": "Grass-pasture",
+    "6": "Grass-trees",
+    "7": "Grass-pasture-mowed",
+    "8": "Hay-windrowed",
+    "9": "Oats",
+    "10": "Soybean-notill",
+    "11": "Soybean-mintill",
+    "12": "Soybean-clean",
+    "13": "Wheat",
+    "14": "Woods",
+    "15": "Buildings-Grass-Trees-Drives",
+    "16": "Stone-Steel-Towers"
+  },
+  "best_val_model_key": "random_forest_balanced",
+  "models": {
+    "random_forest_balanced": {
+      "display_name": "Random Forest (Balanced)",
+      "estimator_class": "RandomForestClassifier",
+      "artifact_filename": "random_forest_balanced.joblib",
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_time_seconds": 16.6628,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.4826,
+        "average_accuracy_aa": 0.5807,
+        "cohens_kappa": 0.4027,
+        "macro_f1": 0.5477,
+        "weighted_f1": 0.5017,
+        "inference_ms_per_sample": 0.1436
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.3835,
+        "average_accuracy_aa": 0.4646,
+        "cohens_kappa": 0.307,
+        "macro_f1": 0.4635,
+        "weighted_f1": 0.384,
+        "inference_ms_per_sample": 0.1846
+      }
+    },
+    "extra_trees_balanced": {
+      "display_name": "Extra Trees (Balanced)",
+      "estimator_class": "ExtraTreesClassifier",
+      "artifact_filename": "extra_trees_balanced.joblib",
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_time_seconds": 5.5079,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.4826,
+        "average_accuracy_aa": 0.5875,
+        "cohens_kappa": 0.4037,
+        "macro_f1": 0.5424,
+        "weighted_f1": 0.4972,
+        "inference_ms_per_sample": 0.1804
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.4069,
+        "average_accuracy_aa": 0.5097,
+        "cohens_kappa": 0.3316,
+        "macro_f1": 0.4899,
+        "weighted_f1": 0.403,
+        "inference_ms_per_sample": 0.3785
+      }
+    },
+    "svm_rbf_balanced": {
+      "display_name": "SVM-RBF (Balanced)",
+      "estimator_class": "SVC",
+      "artifact_filename": "svm_rbf_balanced.joblib",
+      "params": {
+        "C": 10.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": true,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      },
+      "fit_time_seconds": 21.3164,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.4719,
+        "average_accuracy_aa": 0.5942,
+        "cohens_kappa": 0.3996,
+        "macro_f1": 0.5061,
+        "weighted_f1": 0.499,
+        "inference_ms_per_sample": 2.8475
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.3406,
+        "average_accuracy_aa": 0.5243,
+        "cohens_kappa": 0.27,
+        "macro_f1": 0.4482,
+        "weighted_f1": 0.3261,
+        "inference_ms_per_sample": 2.6941
+      }
+    },
+    "logistic_regression_balanced": {
+      "display_name": "Logistic Regression (Balanced)",
+      "estimator_class": "LogisticRegression",
+      "artifact_filename": "logistic_regression_balanced.joblib",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 2000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_time_seconds": 327.0212,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.4736,
+        "average_accuracy_aa": 0.6218,
+        "cohens_kappa": 0.406,
+        "macro_f1": 0.504,
+        "weighted_f1": 0.5054,
+        "inference_ms_per_sample": 0.0043
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.3223,
+        "average_accuracy_aa": 0.5269,
+        "cohens_kappa": 0.2564,
+        "macro_f1": 0.3971,
+        "weighted_f1": 0.2975,
+        "inference_ms_per_sample": 0.0043
+      }
+    },
+    "knn_distance": {
+      "display_name": "KNN (k=5, Distance)",
+      "estimator_class": "KNeighborsClassifier",
+      "artifact_filename": "knn_distance.joblib",
+      "params": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": -1,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "distance"
+      },
+      "fit_time_seconds": 0.0063,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.4657,
+        "average_accuracy_aa": 0.4559,
+        "cohens_kappa": 0.3774,
+        "macro_f1": 0.4316,
+        "weighted_f1": 0.4915,
+        "inference_ms_per_sample": 0.2332
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.3544,
+        "average_accuracy_aa": 0.4422,
+        "cohens_kappa": 0.275,
+        "macro_f1": 0.4105,
+        "weighted_f1": 0.353,
+        "inference_ms_per_sample": 0.2653
+      }
+    },
+    "random_forest_unweighted": {
+      "display_name": "Random Forest (Unweighted)",
+      "estimator_class": "RandomForestClassifier",
+      "artifact_filename": "random_forest_unweighted.joblib",
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_time_seconds": 17.093,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.4872,
+        "average_accuracy_aa": 0.5488,
+        "cohens_kappa": 0.4091,
+        "macro_f1": 0.4955,
+        "weighted_f1": 0.5024,
+        "inference_ms_per_sample": 0.2101
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.4141,
+        "average_accuracy_aa": 0.5219,
+        "cohens_kappa": 0.3419,
+        "macro_f1": 0.5056,
+        "weighted_f1": 0.4085,
+        "inference_ms_per_sample": 0.3362
+      }
+    }
+  }
+}
