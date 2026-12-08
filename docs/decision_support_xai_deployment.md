@@ -145,13 +145,12 @@ The Decision Support pipeline is fully implemented in [scripts/decision_support_
 ## 4. Deliverables & Repository Artifacts
 
 - **Core Script:** `scripts/decision_support_xai.py`
-- **Notebook Generator:** `scripts/generate_day07_notebook.py`
 - **Interactive Notebook:** `notebooks/decision_support_xai_deployment.ipynb`
 - **Publication Figures (300 DPI):**
   - `reports/figures/xai_spectral_saliency_and_shap.png`: Integrated gradients spectral saliency vs. biophysical SHAP summary.
   - `reports/figures/precision_vra_prescription_maps.png`: Multi-tier Variable Rate Application rasters and 15m barrier buffers.
   - `reports/figures/economic_threshold_and_sustainability.png`: EIL cost-loss curves, fungicide chemical reduction ($62.4\%$), and parcel priority rankings.
-  - `reports/figures/grand_benchmark_synthesis.png`: 7-day meta-benchmark comparing 10 models across Random vs. Parcel Splits, FLOPs, and latency.
+  - `reports/figures/grand_benchmark_synthesis.png`: Meta-benchmark comparing 10 models across Random vs. Parcel Splits, FLOPs, and latency.
 - **Analytical Structured Datasets:**
   - `data/processed/vra_prescription_summary.json`
   - `data/processed/economic_impact_analysis.csv`

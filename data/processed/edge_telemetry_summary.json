@@ -15,9 +15,9 @@
         "quantization": "Dynamic INT8",
         "model_architecture": "SpectralDisease1DCNN-INT8",
         "in_memory_state": "READY",
-        "timestamp": 1795539626.0602584
+        "timestamp": 1796547176.0420759
     },
-    "mean_streaming_tile_latency_ms": 17.34,
+    "mean_streaming_tile_latency_ms": 19.14,
     "total_tiles_processed": 25,
     "geojson_features_count": 41
 }

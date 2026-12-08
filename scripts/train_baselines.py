@@ -1,4 +1,4 @@
-"""Run Day 14 leakage-free baseline ML training, evaluation, and model persistence."""
+"""Run leakage-free baseline ML training, evaluation, and model persistence."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from terraspectra.preprocessing import (  # noqa: E402
 
 
 def load_or_build_splits(gt: np.ndarray, npz_path: str) -> tuple[Dict[str, Any], Dict[str, Any]]:
-    """Load canonical Day 13 3-way splits if present, otherwise build deterministically."""
+    """Load canonical 3-way splits if present, otherwise build deterministically."""
     if os.path.exists(npz_path):
         z = np.load(npz_path)
         disjoint = {
@@ -102,7 +102,7 @@ def generate_benchmark_figure(
     disjoint_out: Dict[str, Any],
     out_path: str,
 ) -> None:
-    """Create 3-panel summary figure for Day 14 baseline ML evaluation."""
+    """Create 3-panel summary figure for baseline ML evaluation."""
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     fig, axes = plt.subplots(1, 3, figsize=(19, 6.0), dpi=200)
 
@@ -176,7 +176,7 @@ def generate_benchmark_figure(
     ax.legend(loc="upper left", fontsize=8.0)
 
     plt.suptitle(
-        "TerraSpectra Day 14: Baseline ML Benchmarks & Model Persistence (Indian Pines, 16 Classes)",
+        "TerraSpectra: Baseline ML Benchmarks & Model Persistence (Indian Pines, 16 Classes)",
         fontsize=13,
         fontweight="bold",
     )
@@ -251,7 +251,7 @@ def main() -> None:
     fig_path = os.path.join(fig_dir, "baseline_ml_benchmark.png")
     generate_benchmark_figure(df_bench, disjoint_out, fig_path)
 
-    print("\n=== TerraSpectra Day 14 Baseline ML Summary ===")
+    print("\n=== TerraSpectra Baseline ML Summary ===")
     print(df_bench[[
         "split_regime",
         "display_name",

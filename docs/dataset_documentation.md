@@ -130,7 +130,7 @@ The Salinas dataset provides direct proxies for crop stress and growth stages:
 2. **Spatial Autocorrelation & Data Leakage:**
    - Agricultural fields exist in contiguous spatial clusters. If individual pixels from the same field are randomly partitioned into training and testing sets, the model will suffer from data leakage. Spatial patch-based cross-validation is essential.
 3. **High Spectral Redundancy:**
-   - Contiguous 10 nm bands exhibit substantial collinearity ($r > 0.95$ across adjacent channels). Dimensionality reduction (PCA) and band selection (Days 10 & 16) will be crucial for the 3D-CNN / ViT model.
+   - Contiguous 10 nm bands exhibit substantial collinearity ($r > 0.95$ across adjacent channels). Dimensionality reduction (PCA) and band selection will be crucial for the 3D-CNN / ViT model.
 4. **Distinction Between Stress Signatures and Disease Ground Truth:**
    - *Scientific Disclaimer:* The benchmark labels classify crop categories, tillage regimes, and phenological stages, not specific pathogen strains (e.g., *Fusarium*, *Puccinia*). However, the biochemical symptoms of disease (chlorophyll loss, moisture deficit, tissue necrosis) mirror the spectral differences observable between senesced crops, weed-infested parcels, and healthy canopies.
 
@@ -166,7 +166,7 @@ The following verified artifacts were produced and registered in the project wor
 - **Critical Finding:** Auditing 8-connectivity *per class* (rather than across the combined `gt > 0` mask) reveals **42 class-pure parcels** in Indian Pines, and **8 out of 16 classes have fewer than 3 connected parcels**:
   - Single-parcel classes (`parcels_8conn = 1`): `Alfalfa` (46 px), `Corn` (237 px), `Grass-pasture-mowed` (28 px), `Hay-windrowed` (478 px), `Oats` (20 px), `Wheat` (205 px), `Stone-Steel-Towers` (93 px).
   - Two-parcel class (`parcels_8conn = 2`): `Buildings-Grass-Trees-Drives` (386 px).
-- **Implication for Days 14–17:** A naive parcel-only split silently drops up to half the classes from training or test evaluation. Multi-parcel classes (`>= 3` parcels) will use intact parcel splits, while single/two-parcel classes will use contiguous spatial sub-blocking with non-overlapping row/column partitions so all 16 classes appear across Train, Validation, and Test without random pixel interleaving.
+- **Implication for Model Evaluation:** A naive parcel-only split silently drops up to half the classes from training or test evaluation. Multi-parcel classes (`>= 3` parcels) will use intact parcel splits, while single/two-parcel classes will use contiguous spatial sub-blocking with non-overlapping row/column partitions so all 16 classes appear across Train, Validation, and Test without random pixel interleaving.
 
 ### 8.4. Explicit Scientific Limitations
 1. **No Verified Disease/Pathogen Labels:** Ground truth represents land cover, crop type, tillage, and phenology/weed classes—not field-verified fungal or bacterial infections.

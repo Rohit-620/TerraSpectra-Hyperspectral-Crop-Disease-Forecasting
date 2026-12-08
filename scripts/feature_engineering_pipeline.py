@@ -1,4 +1,4 @@
-"""Run Day 13 leakage-free feature engineering & representation benchmark."""
+"""Run leakage-free feature engineering & representation benchmark."""
 
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ def generate_feature_figure(
     df_bench: pd.DataFrame,
     out_path: str,
 ) -> None:
-    """Create 3-panel summary figure for Day 13 leakage-free feature engineering."""
+    """Create 3-panel summary figure for leakage-free feature engineering."""
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     fig, axes = plt.subplots(1, 3, figsize=(18, 5.5), dpi=200)
 
@@ -130,7 +130,7 @@ def generate_feature_figure(
     ax.legend(loc="lower right", fontsize=8.5)
 
     plt.suptitle(
-        "TerraSpectra Day 13: Leakage-Free Feature Engineering & Representation Benchmark",
+        "TerraSpectra: Leakage-Free Feature Engineering & Representation Benchmark",
         fontsize=13,
         fontweight="bold",
     )
@@ -157,7 +157,7 @@ def main() -> None:
         gt, train_ratio=0.60, val_ratio=0.20, test_ratio=0.20, random_state=42
     )
 
-    # Save reusable disjoint split masks for Days 14-17
+    # Save reusable disjoint split masks for downstream modeling
     np.savez_compressed(
         os.path.join(model_prep_dir, "disjoint_parcel_splits.npz"),
         train_mask=disjoint_splits["train_mask"],
@@ -244,7 +244,7 @@ def main() -> None:
         disjoint_splits, gt, pca_prep, mi_selector, wavelengths, df_bench, fig_path
     )
 
-    print("=== TerraSpectra Day 13 Feature Engineering Summary ===")
+    print("=== TerraSpectra Feature Engineering Summary ===")
     print("Disjoint Split Summary:", disjoint_splits["summary"])
     print("\nFeature Representation Comparison (Disjoint Val Split):")
     print(df_bench.to_string(index=False))

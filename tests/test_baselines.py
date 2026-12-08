@@ -1,4 +1,4 @@
-"""Unit and artifact verification tests for Day 14 baseline ML module."""
+"""Unit and artifact verification tests for the baseline ML module."""
 
 import json
 import os
@@ -116,14 +116,14 @@ def test_train_save_and_load_baseline_bundle_roundtrip():
         assert np.allclose(probs.sum(axis=1), 1.0, atol=1e-5)
 
 
-def test_day14_artifacts_exist_and_valid():
+def test_baseline_artifacts_exist_and_valid():
     csv_path = os.path.join(BASE_DIR, "data", "processed", "baseline_ml_benchmark.csv")
     json_path = os.path.join(BASE_DIR, "data", "processed", "baseline_ml_benchmark.json")
     meta_path = os.path.join(BASE_DIR, "models", "baselines", "baselines_metadata.json")
     fig_path = os.path.join(BASE_DIR, "reports", "figures", "baseline_ml_benchmark.png")
 
     for p in (csv_path, json_path, meta_path, fig_path):
-        assert os.path.exists(p), f"Missing Day 14 artifact: {p}"
+        assert os.path.exists(p), f"Missing baseline artifact: {p}"
 
     df = pd.read_csv(csv_path)
     assert set(df["split_regime"].unique()) == {"disjoint_parcel", "random_stratified"}

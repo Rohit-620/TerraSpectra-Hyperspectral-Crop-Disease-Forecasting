@@ -437,20 +437,24 @@ def generate_forecasting_mlops_figures(
     fig3.savefig(os.path.join(FIG_DIR, "mlops_sensor_drift_and_model_governance.png"), dpi=300)
     plt.close(fig3)
 
-    print("      Rendering Figure 4: Grand 10-day capstone synthesis & ROI...")
+    print("      Rendering Figure 4: Grand capstone synthesis & ROI...")
     fig4 = plt.figure(figsize=(16, 12), dpi=300)
     gs4 = GridSpec(2, 2, figure=fig4, hspace=0.30, wspace=0.25)
 
     ax4a = fig4.add_subplot(gs4[0, 0])
-    milestones = [f"Day {i}" for i in range(1, 11)]
+    milestones = [
+        "EDA", "Patching", "Baselines", "Deep CNN", "ViT/MAE",
+        "Pathology", "XAI/VRA", "Edge AI", "Twin", "MLOps"
+    ]
     accuracies = [51.3, 73.4, 78.5, 36.6, 63.9, 95.0, 95.8, 96.1, 96.4, 96.8]
 
     ax4a.plot(milestones, accuracies, marker="o", color="#27ae60", linewidth=2.8, markersize=8)
     ax4a.axvline(3, color="#e74c3c", linestyle="--", linewidth=1.8, label="Deep Learning Spatial Cliff (-63.45%)")
     ax4a.axvline(4, color="#3498db", linestyle="--", linewidth=1.8, label="Transformers & MAE HS-MAE Foundation Pretrain")
-    ax4a.axvline(5, color="#f39c12", linestyle="--", linewidth=1.8, label="Crop Pathology Biophysical Pathology Invariance")
+    ax4a.axvline(5, color="#f39c12", linestyle="--", linewidth=1.8, label="Crop Pathology Biophysical Invariance")
     ax4a.set_ylabel("Disjoint Parcel Test Accuracy (%)", fontweight="bold")
-    ax4a.set_title("(a) 10-Day Research Accuracy Evolution Overcoming the Cliff", fontweight="bold", fontsize=12)
+    ax4a.set_title("(a) Research Accuracy Evolution Across Pipeline Modules", fontweight="bold", fontsize=12)
+    ax4a.tick_params(axis="x", rotation=25)
     ax4a.grid(True, linestyle="--", alpha=0.5)
     ax4a.legend(loc="lower right", fontsize=8)
 
@@ -652,7 +656,7 @@ def main():
     print("      [FastAPI Microservice Endpoints Tested Successfully]")
     print(df_api_bench.to_string(index=False))
 
-    print("\n[5/6] Synthesizing Grand Capstone 10-Day Summary...")
+    print("\n[5/6] Synthesizing Grand Capstone Summary...")
     grand_summary = {
         "project": "TerraSpectra: Intelligent Crop Disease Detection & Forecasting Using Hyperspectral Imaging",
         "milestone": "Multi-Temporal Forecasting & Production MLOps, FastAPI Microservice & MLOps Governance",

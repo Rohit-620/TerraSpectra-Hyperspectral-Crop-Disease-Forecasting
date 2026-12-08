@@ -126,7 +126,6 @@ Direct Financial Gain vs. Blanket: +$63,070.73 USD Total Farm Profit (+34.5% yie
 
 - **Core Engineering Script:** [scripts/digital_twin_multiscale_fusion.py](file:///d:/TerraSpectra2026/scripts/digital_twin_multiscale_fusion.py)
 - **Interactive Web Management Portal:** [app/app.py](file:///d:/TerraSpectra2026/app/app.py)
-- **Interactive Notebook Generator:** [scripts/generate_day09_notebook.py](file:///d:/TerraSpectra2026/scripts/generate_day09_notebook.py)
 - **Executable Jupyter Notebook:** [notebooks/digital_twin_multiscale_fusion.ipynb](file:///d:/TerraSpectra2026/notebooks/digital_twin_multiscale_fusion.ipynb)
 - **Publication Figures (300 DPI):**
   - [reports/figures/satellite_to_hyperspectral_super_resolution.png](file:///d:/TerraSpectra2026/reports/figures/satellite_to_hyperspectral_super_resolution.png): Sentinel-2 band simulation, Deep Neural Super-Resolution architecture, 200-band spectral reconstruction comparison, and SAM angular error map.

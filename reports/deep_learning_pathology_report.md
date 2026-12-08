@@ -145,7 +145,6 @@ where $D = 0.12\text{ pixels}^2/\text{day}$ is the fungal spore dispersion coeff
   - `scripts/deep_learning_spatial_spectral.py`: PyTorch spatial-spectral architectures, PCA-30, and full-scene thematic inference.
   - `scripts/transformers_mae_transfer.py`: SpectralFormer, HS-MAE self-supervised pretraining, CORAL domain adaptation, and attention rollout.
   - `scripts/crop_disease_detection_forecasting.py`: Biophysical DSI calculation, pre-visual ROC analysis, multi-stage benchmarking, and reaction-diffusion PDE forecasting.
-  - `scripts/generate_day04_notebook.py`, `generate_day05_notebook.py`, `generate_day06_notebook.py`: Automated reproducible notebook generators.
 - **Jupyter Notebooks:**
   - `notebooks/deep_learning_spatial_spectral.ipynb`: Deep learning training curves, confusion matrices, and thematic maps.
   - `notebooks/transformers_self_supervised_learning.ipynb`: HS-MAE masking/reconstruction, SpectralFormer attention maps, and CORAL domain adaptation.

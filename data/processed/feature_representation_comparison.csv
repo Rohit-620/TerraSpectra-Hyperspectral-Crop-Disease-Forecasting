@@ -1,9 +1,9 @@
 representation,mode,band_selection_method,num_features,val_oa,val_aa,val_kappa,val_macro_f1,val_weighted_f1,feature_fit_seconds
-Raw 200 + Indices (210),raw_plus_indices,n/a,210,0.4814,0.5816,0.4013,0.5423,0.4986,0.032
-Raw 200 Bands,raw_200,n/a,200,0.4607,0.5664,0.3817,0.5209,0.4808,0.02
-Top-30 Bands (RF Gini),topk_30,rf_importance,30,0.4851,0.5001,0.3953,0.4939,0.5043,0.785
-Top-30 Bands (MI),topk_30,mutual_info,30,0.4909,0.4868,0.4079,0.4865,0.5056,7.106
-Top-30 (Hybrid) + Indices (40),topk_plus_indices,hybrid,40,0.4599,0.517,0.3692,0.4834,0.4738,7.325
-Biophysical Indices (10),indices_10,n/a,10,0.4525,0.4971,0.3677,0.4718,0.4649,0.028
-PCA-30 (Train-Only),pca_30,n/a,30,0.4901,0.4613,0.3999,0.4607,0.5167,0.051
-Top-30 Bands (Hybrid),topk_30,hybrid,30,0.4616,0.4496,0.3773,0.4373,0.4802,8.47
+Raw 200 + Indices (210),raw_plus_indices,n/a,210,0.4814,0.5816,0.4013,0.5423,0.4986,0.057
+Raw 200 Bands,raw_200,n/a,200,0.4607,0.5664,0.3817,0.5209,0.4808,0.033
+Top-30 Bands (RF Gini),topk_30,rf_importance,30,0.4851,0.5001,0.3953,0.4939,0.5043,2.721
+Top-30 Bands (MI),topk_30,mutual_info,30,0.4909,0.4868,0.4079,0.4865,0.5056,10.394
+Top-30 (Hybrid) + Indices (40),topk_plus_indices,hybrid,40,0.4599,0.517,0.3692,0.4834,0.4738,14.15
+Biophysical Indices (10),indices_10,n/a,10,0.4525,0.4971,0.3677,0.4718,0.4649,0.025
+PCA-30 (Train-Only),pca_30,n/a,30,0.4901,0.4613,0.3999,0.4607,0.5167,0.2
+Top-30 Bands (Hybrid),topk_30,hybrid,30,0.4616,0.4496,0.3773,0.4373,0.4802,14.041

@@ -172,7 +172,7 @@ def build_disjoint_parcel_splits(
 
     - Classes with >= 3 8-connected parcels assign whole intact parcels to Train, Val,
       and Test, balancing pixel counts toward target ratios.
-    - Classes with 1 or 2 parcels (identified in Day 12 audit) are split via contiguous
+    - Classes with 1 or 2 parcels (identified in the data quality audit) are split via contiguous
       spatial strip sub-blocking so every class is present in Train, Val, and Test
       without scattered random pixel overlap.
     """

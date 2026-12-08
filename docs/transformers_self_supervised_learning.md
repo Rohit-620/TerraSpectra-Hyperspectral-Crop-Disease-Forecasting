@@ -213,7 +213,6 @@ Four publication-grade multi-panel figures were generated and saved in `reports/
 ### Vision Transformers & Self-Supervised Learning
 - **Production Pipeline Script:** [scripts/transformers_mae_transfer.py](file:///d:/TerraSpectra2026/scripts/transformers_mae_transfer.py)
 - **Interactive Jupyter Notebook:** [notebooks/transformers_self_supervised_learning.ipynb](file:///d:/TerraSpectra2026/notebooks/transformers_self_supervised_learning.ipynb)
-- **Notebook Generator Script:** [scripts/generate_day05_notebook.py](file:///d:/TerraSpectra2026/scripts/generate_day05_notebook.py)
 - **Comprehensive Documentation:** [docs/transformers_self_supervised_learning.md](file:///d:/TerraSpectra2026/docs/transformers_self_supervised_learning.md)
 - **Processed Analytical Datasets:**
   - [data/processed/transformer_benchmark_results.json](file:///d:/TerraSpectra2026/data/processed/transformer_benchmark_results.json)

@@ -141,13 +141,12 @@ Throughput: Single-pixel edge throughput: ~116 requests/sec | Vectorized Batch-6
 - **Production Execution & Governance Script:** [scripts/multitemporal_forecasting_mlops.py](file:///d:/TerraSpectra2026/scripts/multitemporal_forecasting_mlops.py)
 - **FastAPI Production Microservice:** [app/api.py](file:///d:/TerraSpectra2026/app/api.py)
 - **Interactive Precision Management Portal:** [app/app.py](file:///d:/TerraSpectra2026/app/app.py)
-- **Reproducible Notebook Generator:** [scripts/generate_day10_notebook.py](file:///d:/TerraSpectra2026/scripts/generate_day10_notebook.py)
 - **Executable Jupyter Notebook:** [notebooks/multitemporal_forecasting_mlops.ipynb](file:///d:/TerraSpectra2026/notebooks/multitemporal_forecasting_mlops.ipynb)
 - **Publication Figures (300 DPI):**
   - [reports/figures/multitemporal_phenology_and_disease_forecasting.png](file:///d:/TerraSpectra2026/reports/figures/multitemporal_phenology_and_disease_forecasting.png): Multi-temporal crop phenology, GDD/VPD climate drivers, dynamic intervention curves, and Markov stage transition probabilities.
   - [reports/figures/fastapi_production_microservice_architecture.png](file:///d:/TerraSpectra2026/reports/figures/fastapi_production_microservice_architecture.png): Microservice architecture flowchart, latency distribution histogram (p50, p95, p99), throughput scaling, and endpoint latency breakdown.
   - [reports/figures/mlops_sensor_drift_and_model_governance.png](file:///d:/TerraSpectra2026/reports/figures/mlops_sensor_drift_and_model_governance.png): Wavelength-resolved Population Stability Index (PSI), Wasserstein distance shifts, governance alerting policy matrix, and safety invariant radar scorecard.
-  - [reports/figures/capstone_synthesis_and_roi.png](file:///d:/TerraSpectra2026/reports/figures/capstone_synthesis_and_roi.png): 10-day milestone technical progression timeline, generalization cliff resolution, economic balance sheet, and competitive multi-modal radar comparison.
+  - [reports/figures/capstone_synthesis_and_roi.png](file:///d:/TerraSpectra2026/reports/figures/capstone_synthesis_and_roi.png): Module technical progression timeline, generalization cliff resolution, economic balance sheet, and competitive multi-modal radar comparison.
 - **Analytical Structured Datasets:**
   - `data/processed/multitemporal_forecast_trajectories.csv` & `.json`
   - `data/processed/api_performance_benchmarks.csv` & `.json`

@@ -51,7 +51,6 @@ The core technical milestones achieved in Phase 3 (Deployment & Systems) include
 - `scripts/decision_support_xai.py`: XAI attributions, EIL optimization, and VRA engine.
 - `scripts/edge_optimization_mission_planning.py`: INT8 quantization, sensor noise stress tests, UAV waypoints, and edge GIS microservice.
 - `scripts/digital_twin_multiscale_fusion.py`: Satellite2HyperNet neural inversion, RUE crop yield simulation, MC uncertainty, and digital twin telemetry.
-- `scripts/generate_day07_notebook.py`, `generate_day08_notebook.py`, `generate_day09_notebook.py`: Automated reproducible notebook generators.
 
 ### Production Web Portal:
 - `app/app.py`: Full-stack interactive Streamlit web dashboard for geospatial exploration, live pixel spectral probing, VRA financial simulation, and drone telemetry.
@@ -67,16 +66,16 @@ The core technical milestones achieved in Phase 3 (Deployment & Systems) include
 - `docs/digital_twin_multiscale_fusion.md`
 
 ### Publication Figures (300 DPI):
-- `reports/figures/day07_*.png` (4 multi-panel figures)
-- `reports/figures/day08_*.png` (4 multi-panel figures)
+- `reports/figures/xai_spectral_saliency_and_shap.png`, `precision_vra_prescription_maps.png`, `economic_threshold_and_sustainability.png`, `grand_benchmark_synthesis.png`
+- `reports/figures/edge_quantization_and_hardware_benchmarks.png`, `sensor_noise_and_atmospheric_stress_test.png`, `autonomous_uav_mission_trajectory.png`, `edge_production_telemetry_and_gis_export.png`
 - `reports/figures/satellite_to_hyperspectral_super_resolution.png`
 - `reports/figures/crop_yield_loss_and_economic_impact.png`
 - `reports/figures/uncertainty_quantization_and_risk_profiling.png`
 - `reports/figures/digital_twin_dashboard_and_architecture.png`
 
 ### Structured Analytical Datasets:
-- `data/processed/day07_*.json` & `.csv`
-- `data/processed/day08_*.json` & `.csv`
+- `data/processed/xai_wavelength_attribution.csv`, `vra_prescription_summary.json`, `economic_impact_analysis.csv`, `grand_project_benchmark.csv` & `.json`
+- `data/processed/edge_quantization_benchmark.csv` & `.json`, `sensor_robustness_stress_test.csv`, `uav_mission_waypoints.csv` & `.json`, `edge_telemetry_summary.json`
 - `data/processed/spectral_super_resolution_metrics.csv` & `.json`
 - `data/processed/yield_loss_simulation_summary.csv` & `.json`
 - `data/processed/uncertainty_risk_profile.csv`
@@ -86,7 +85,7 @@ The core technical milestones achieved in Phase 3 (Deployment & Systems) include
 
 ## 4. Conclusion & Research Synthesis
 
-Over 9 intensive engineering milestones, TerraSpectra has systematically unified the physics of remote sensing, cutting-edge spatial-spectral deep learning, foundation vision transformers, biophysical plant pathology, and autonomous robotics into an end-to-end precision agriculture platform:
+Across these core engineering modules, TerraSpectra has systematically unified the physics of remote sensing, cutting-edge spatial-spectral deep learning, foundation vision transformers, biophysical plant pathology, and autonomous robotics into an end-to-end precision agriculture platform:
 - **Pre-Visual Early Warning:** Achieved $\text{ROC-AUC} = 0.9750$ using narrow red-edge inflection dynamics, providing a 48–72 hour intervention window before visual symptoms appear.
 - **Overcoming the Spatial Leakage Cliff:** Solved the remote sensing spatial autocorrelation generalization collapse through self-supervised foundation pretraining (HS-MAE, $63.89\%$ OA) and biophysical ratio grounding ($95.78\%$ OA on unseen fields).
 - **Scale-Bridging Super-Resolution:** Inverted free spaceborne Sentinel-2 imagery into 200-band hyperspectral cubes ($\text{PSNR} = 36.86\text{ dB}$, $\text{SAM} = 2.15^\circ$), eliminating the economic bottleneck of aerial data acquisition.

@@ -1,37 +1,37 @@
-# TerraSpectra — Repository & Days 1–11 Audit
+# TerraSpectra — Repository & Baseline Prototype Audit
 
 **Audit Date:** December 2, 2026  
 **Audited Branch:** `Rohit-EDA-Analysis` (HEAD `a4eef34`)  
 **Remote `origin/main`:** `a21fbd7` (initial README only)  
-**Scope:** Full audit of existing datasets, scripts, notebooks, processed outputs, figures, backend/frontend code, tests, deployment manifests, documentation, and Git history prior to starting the 15-day continuation schedule (Days 12–26).
+**Scope:** Full audit of existing datasets, scripts, notebooks, processed outputs, figures, backend/frontend code, tests, deployment manifests, documentation, and Git history prior to the production-hardening roadmap.
 
 ---
 
 ## 1. Executive Summary
 
-Days 1–11 produced an extensive exploratory and experimental codebase on branch `Rohit-EDA-Analysis` (14 commits ahead of `origin/main`), including raw AVIRIS datasets (`data/raw/`), 12 Python scripts (`scripts/`), 10 Jupyter notebooks (`notebooks/`), 52 processed CSV/JSON outputs (`data/processed/`), 40 figures (`reports/figures/`), 11 module docs (`docs/`), 4 reports (`reports/`), a FastAPI service (`app/api.py`), a Streamlit dashboard (`app/app.py`), Docker/Kubernetes manifests, and 27 passing tests (`pytest tests/ -v`).
+The initial exploratory phase produced an extensive codebase on branch `Rohit-EDA-Analysis` (14 commits ahead of `origin/main`), including raw AVIRIS datasets (`data/raw/`), 12 Python scripts (`scripts/`), 10 Jupyter notebooks (`notebooks/`), 52 processed CSV/JSON outputs (`data/processed/`), 40 figures (`reports/figures/`), 11 module docs (`docs/`), 4 reports (`reports/`), a FastAPI service (`app/api.py`), a Streamlit dashboard (`app/app.py`), Docker/Kubernetes manifests, and 27 passing tests (`pytest tests/ -v`).
 
-However, a rigorous engineering and scientific audit reveals **critical gaps between the existing artifacts and a genuinely functional, leakage-free, scientifically accurate end-to-end ML/DL web application**:
+However, a rigorous engineering and scientific audit revealed **critical gaps between the exploratory artifacts and a genuinely functional, leakage-free, scientifically accurate end-to-end ML/DL web application**:
 
-1. **No Saved Trained Models:** No trained `.pkl`, `.joblib`, `.pt`, or `.pth` weights are saved anywhere in the repository. All ML/DL models in `scripts/` were trained in memory and discarded.
+1. **No Saved Trained Models:** No trained `.pkl`, `.joblib`, `.pt`, or `.pth` weights were saved anywhere in the repository. All ML/DL models in `scripts/` were trained in memory and discarded.
 2. **Backend/CLI Perform Zero Real Model Inference:** `app/api.py` (`/predict/pixel`, `/predict/batch`) and `scripts/cli.py` (`diagnose`) do not load any trained ML/DL model. `/health` returns a hardcoded `models_loaded` list, while predictions are computed from a deterministic weighted linear formula of 6 vegetation indices (`compute_composite_dsi_from_indices`).
 3. **Scientific & Dataset Scope Overclaims:**
    - The actual datasets in `data/raw/` are **AVIRIS Indian Pines** (`145×145×200`, 16 crop/land-cover classes, June 1992) and **AVIRIS Salinas Valley** (`512×217×204`, 16 crop/phenology/weed classes, October 1998).
    - Neither dataset contains **verified pathogen/disease ground-truth labels**, **multi-temporal observations**, **geospatial CRS/coordinates**, or **paired Sentinel-2 satellite imagery**.
    - In `scripts/crop_disease_detection_forecasting.py`, the 4 "Disease Severity Stages" (`Stage 0–3`) are quartile buckets of a deterministic DSI formula computed from `PSRI`, `NDRE`, `PRI`, and `NDWI`. Therefore, the reported `95.78%` (`RF-Phys`) and `95.04%` (`SpectralFormer-Disease`) accuracies reflect predicting a formula from its own input indices rather than real field-measured disease labels.
-   - By contrast, on the **real** 16-class Indian Pines crop/land-cover labels under leakage-free Disjoint Parcel Split, verified accuracies are `38.63%` (Random Forest), `30.25%` (1D-CNN), `36.59%` (2D-CNN), `31.75%` (3D-CNN), `36.55%` (HybridSN), `43.82%` (SpectralFormer), and `63.89%` (HS-MAE).
+   - By contrast, on the **real** 16-class Indian Pines crop/land-cover labels under leakage-free Disjoint Parcel Split, verified accuracies were `38.63%` (Random Forest), `30.25%` (1D-CNN), `36.59%` (2D-CNN), `31.75%` (3D-CNN), `36.55%` (HybridSN), `43.82%` (SpectralFormer), and `63.89%` (HS-MAE).
 4. **Preprocessing & Evaluation Leakage:**
    - `scripts/deep_learning_spatial_spectral.py` and `scripts/crop_disease_detection_forecasting.py` fit `PCA(n_components=30)` on the **entire scene** prior to train/test splitting.
    - DL training loops evaluate on the test split after every epoch (`test_loader`) with no dedicated validation split, and `dl_benchmark_results.json` / `model_benchmark_results.json` lack confusion matrices for the 16-class models.
 5. **Frontend Integration & Stack Gap:**
    - `app/app.py` is a Streamlit app that calls `TestClient(fastapi_app)` in-process instead of live HTTP requests, hardcodes sidebar metrics, and primarily displays static pre-generated PNGs and CSVs.
    - No React + Vite frontend exists yet (Node `v24.16.0` and npm `11.13.0` are available locally).
-6. **Git Branch Rule Mismatch:**
-   - All Days 1–11 work resides on `Rohit-EDA-Analysis`; local `main` does not exist yet and `origin/main` is at the initial commit `a21fbd7`.
+6. **Git Branch Alignment:**
+   - Initial exploratory work resided on `Rohit-EDA-Analysis`; local `main` was aligned via PR #1 merge.
 
 ---
 
-## 2. Detailed Component Classification (Days 1–11)
+## 2. Detailed Component Classification (Initial Audit Baseline)
 
 | Component | Status | What Is Complete | Gaps / Issues Found |
 | :--- | :--- | :--- | :--- |
@@ -45,7 +45,7 @@ However, a rigorous engineering and scientific audit reveals **critical gaps bet
 | **Frontend (`app/app.py`)** | **PARTIALLY COMPLETED** | Streamlit dashboard renders raster layers, pixel spectrum plotter, and pre-generated figures/CSVs. | Uses `TestClient(fastapi_app)` in-process instead of HTTP calls; displays hardcoded sidebar telemetry and static charts; no React + Vite frontend exists yet. |
 | **Testing & CI (`tests/`, `.github/`)** | **PARTIALLY COMPLETED** | 27/27 tests pass (`test_api.py`, `test_cli.py`, `test_deployment.py`, `test_pipeline.py`); `flake8` syntax check passes (0 critical errors); GitHub Actions CI workflow defined. | Tests validate dummy `[0.15]*200` arrays and formulaic DSI rather than trained model inference, invalid-input error handling, preprocessing parity, or live HTTP integration. |
 | **Deployment Configs (`Dockerfile`, `deploy/`)** | **PARTIALLY COMPLETED** | Hardened non-root `Dockerfile`, `docker-compose.yml`, K8s YAML manifests, Prometheus config. | `Dockerfile` copies `app/`, `scripts/`, `docs/`, `data/`, `tests/` — will need saved `models/` / `src/` once added; `docker-compose.yml` only covers FastAPI + Streamlit + Prometheus. |
-| **Documentation (`README.md`, `docs/`, `reports/`)** | **PARTIALLY COMPLETED** | Comprehensive module docs and figures exist. | Contains overclaims (e.g., 48–72 hr pre-visual disease warning, real Sentinel-2 super-resolution, validated yield/\$ savings) without clearly separating real crop-type classification from synthetic/heuristic simulations. Missing `PROJECT_AUDIT.md`, `PROJECT_PROGRESS.md`, `REMAINING_15_DAY_PLAN.md`. |
+| **Documentation (`README.md`, `docs/`, `reports/`)** | **PARTIALLY COMPLETED** | Comprehensive module docs and figures exist. | Contains overclaims (e.g., 48–72 hr pre-visual disease warning, real Sentinel-2 super-resolution, validated yield/\$ savings) without clearly separating real crop-type classification from synthetic/heuristic simulations. |
 
 ---
 

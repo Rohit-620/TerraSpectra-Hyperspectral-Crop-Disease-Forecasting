@@ -185,7 +185,6 @@ All code, data, figures, and notebooks for Structural Inspection have been produ
 
 ### 7.1. Executable Scripts
 - `scripts/structural_inspection_patching.py`: Production pipeline executing structural audits, spectrometer subsystem mapping, patch engine instantiation, leakage proofs, and figure generation.
-- `scripts/generate_day02_notebook.py`: Automated generator for the reproducible Jupyter Notebook.
 
 ### 7.2. Processed Data & Metadata (`data/processed/`)
 - `data/processed/structural_inspection_summary.json`: Complete structural audit, memory layouts, radiometric stats, and null checks for all 5 tensors.

@@ -2,6 +2,7 @@
     {
         "model": "Spectral Angle Mapper (SAM)",
         "paradigm": "Classical Geometric (0-param)",
+        "module": "Classical Baselines",
         "parameters": 0,
         "gflops": 0.001,
         "random_split_oa": 51.27,
@@ -10,12 +11,12 @@
         "parcel_kappa": 0.0689,
         "parcel_f1": 0.1245,
         "early_detection_auc": 0.521,
-        "generalization_retention": "Extremely Low",
-        "module": "Classical Baselines"
+        "generalization_retention": "Extremely Low"
     },
     {
         "model": "k-Nearest Neighbors (k=5)",
         "paradigm": "Classical Non-Parametric",
+        "module": "Classical Baselines",
         "parameters": 0,
         "gflops": 0.015,
         "random_split_oa": 77.37,
@@ -24,12 +25,12 @@
         "parcel_kappa": 0.2382,
         "parcel_f1": 0.2814,
         "early_detection_auc": 0.612,
-        "generalization_retention": "Low",
-        "module": "Classical Baselines"
+        "generalization_retention": "Low"
     },
     {
         "model": "Support Vector Machine (RBF)",
         "paradigm": "Classical Kernelized",
+        "module": "Classical Baselines",
         "parameters": 14200,
         "gflops": 0.042,
         "random_split_oa": 73.37,
@@ -38,12 +39,12 @@
         "parcel_kappa": 0.2234,
         "parcel_f1": 0.274,
         "early_detection_auc": 0.6345,
-        "generalization_retention": "Low",
-        "module": "Classical Baselines"
+        "generalization_retention": "Low"
     },
     {
         "model": "Random Forest (100 Trees)",
         "paradigm": "Classical Ensemble",
+        "module": "Classical Baselines",
         "parameters": 85000,
         "gflops": 0.025,
         "random_split_oa": 87.37,
@@ -52,12 +53,12 @@
         "parcel_kappa": 0.293,
         "parcel_f1": 0.3341,
         "early_detection_auc": 0.741,
-        "generalization_retention": "Moderate",
-        "module": "Classical Baselines"
+        "generalization_retention": "Moderate"
     },
     {
         "model": "Spectral 1D-CNN",
         "paradigm": "Deep 1D Spectral Conv",
+        "module": "Deep Learning",
         "parameters": 54288,
         "gflops": 0.018,
         "random_split_oa": 58.0,
@@ -66,12 +67,12 @@
         "parcel_kappa": 0.1969,
         "parcel_f1": 0.245,
         "early_detection_auc": 0.685,
-        "generalization_retention": "Moderate",
-        "module": "Deep Learning"
+        "generalization_retention": "Moderate"
     },
     {
         "model": "Spatial 2D-CNN (PCA-30)",
         "paradigm": "Deep 2D Planar Conv",
+        "module": "Deep Learning",
         "parameters": 258000,
         "gflops": 0.145,
         "random_split_oa": 99.61,
@@ -80,12 +81,12 @@
         "parcel_kappa": 0.2607,
         "parcel_f1": 0.312,
         "early_detection_auc": 0.702,
-        "generalization_retention": "Severe Overfitting",
-        "module": "Deep Learning"
+        "generalization_retention": "Severe Overfitting"
     },
     {
         "model": "Spatial-Spectral 3D-CNN",
         "paradigm": "Deep 3D Volumetric Conv",
+        "module": "Deep Learning",
         "parameters": 35616,
         "gflops": 0.098,
         "random_split_oa": 86.93,
@@ -94,12 +95,12 @@
         "parcel_kappa": 0.2171,
         "parcel_f1": 0.268,
         "early_detection_auc": 0.694,
-        "generalization_retention": "Severe Overfitting",
-        "module": "Deep Learning"
+        "generalization_retention": "Severe Overfitting"
     },
     {
         "model": "HybridSN (3D-2D CNN)",
         "paradigm": "Hierarchical 3D-2D CNN",
+        "module": "Deep Learning",
         "parameters": 362608,
         "gflops": 0.32,
         "random_split_oa": 100.0,
@@ -108,12 +109,12 @@
         "parcel_kappa": 0.2516,
         "parcel_f1": 0.308,
         "early_detection_auc": 0.725,
-        "generalization_retention": "Catastrophic Cliff",
-        "module": "Deep Learning"
+        "generalization_retention": "Catastrophic Cliff"
     },
     {
         "model": "SpectralFormer (ViT)",
         "paradigm": "Self-Attention Transformer",
+        "module": "Transformers",
         "parameters": 184500,
         "gflops": 0.21,
         "random_split_oa": 98.78,
@@ -122,12 +123,12 @@
         "parcel_kappa": 0.345,
         "parcel_f1": 0.392,
         "early_detection_auc": 0.814,
-        "generalization_retention": "Substantial Gain (+7.27%)",
-        "module": "Transformers"
+        "generalization_retention": "Substantial Gain (+7.27%)"
     },
     {
         "model": "HS-MAE Pretrained Transformer",
         "paradigm": "Self-Supervised Foundation",
+        "module": "Transformers",
         "parameters": 215000,
         "gflops": 0.245,
         "random_split_oa": 96.98,
@@ -136,12 +137,12 @@
         "parcel_kappa": 0.584,
         "parcel_f1": 0.612,
         "early_detection_auc": 0.887,
-        "generalization_retention": "Breakthrough (+26.56%)",
-        "module": "Transformers"
+        "generalization_retention": "Breakthrough (+26.56%)"
     },
     {
         "model": "SpectralFormer-Disease",
         "paradigm": "Pathology Vision Transformer",
+        "module": "Crop Pathology",
         "parameters": 192000,
         "gflops": 0.215,
         "random_split_oa": 91.04,
@@ -150,12 +151,12 @@
         "parcel_kappa": 0.9079,
         "parcel_f1": 0.9149,
         "early_detection_auc": 0.942,
-        "generalization_retention": "Exceptional Generalization",
-        "module": "Crop Pathology"
+        "generalization_retention": "Exceptional Generalization"
     },
     {
         "model": "Physics-Guided RF-Phys (DSS)",
         "paradigm": "Biophysical Index Ensemble",
+        "module": "Decision Support",
         "parameters": 45000,
         "gflops": 0.008,
         "random_split_oa": 94.93,
@@ -164,7 +165,6 @@
         "parcel_kappa": 0.9221,
         "parcel_f1": 0.9222,
         "early_detection_auc": 0.975,
-        "generalization_retention": "State-of-the-Art (+57.15%)",
-        "module": "Decision Support"
+        "generalization_retention": "State-of-the-Art (+57.15%)"
     }
 ]

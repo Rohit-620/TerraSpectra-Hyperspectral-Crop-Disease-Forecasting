@@ -1031,7 +1031,7 @@ def main():
 
     df_parcels = rank_parcel_intervention_priorities(parcel_labels, dsi, gt, pixel_res_meters=20.0)
 
-    print("[6/7] Synthesizing Grand 7-Day Research Benchmark...")
+    print("[6/7] Synthesizing Grand Research Benchmark...")
     df_grand_benchmark = compile_grand_project_benchmark()
 
     print("[7/7] Generating publication-quality figures (300 DPI)...")

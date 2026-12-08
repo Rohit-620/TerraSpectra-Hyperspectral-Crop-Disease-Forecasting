@@ -163,14 +163,14 @@ def test_topk_selector_and_feature_pipeline_modes():
         assert cfg["n_features_out"] == expected_dims[mode]
 
 
-def test_day13_artifacts_exist_and_valid():
+def test_feature_pipeline_artifacts_exist_and_valid():
     cfg_path = os.path.join(BASE_DIR, "data", "processed", "preprocessing_config.json")
     csv_path = os.path.join(BASE_DIR, "data", "processed", "feature_representation_comparison.csv")
     npz_path = os.path.join(BASE_DIR, "models", "preprocessing", "disjoint_parcel_splits.npz")
     fig_path = os.path.join(BASE_DIR, "reports", "figures", "feature_representation_comparison.png")
 
     for p in (cfg_path, csv_path, npz_path, fig_path):
-        assert os.path.exists(p), f"Missing Day 13 artifact: {p}"
+        assert os.path.exists(p), f"Missing feature pipeline artifact: {p}"
 
     with open(cfg_path, "r", encoding="utf-8") as f:
         cfg = json.load(f)

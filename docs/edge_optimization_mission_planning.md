@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Edge Optimization Research Scope
 
-Following the successful completion of the core 7-day research cycle (data calibration, spatial leakage resolution, biophysical modeling, deep learning architectures, foundation vision transformers, clinical disease staging, epidemiological risk forecasting, and explainable decision support systems), **Edge Optimization** addresses the critical operational challenge of **transitioning TerraSpectra into field-deployable autonomous agricultural edge robotics**.
+Following the successful completion of the core research pipeline (data calibration, spatial leakage resolution, biophysical modeling, deep learning architectures, foundation vision transformers, clinical disease staging, epidemiological risk forecasting, and explainable decision support systems), **Edge Optimization** addresses the critical operational challenge of **transitioning TerraSpectra into field-deployable autonomous agricultural edge robotics**.
 
 In real-world precision farming, hyperspectral inference models cannot rely on cloud servers or heavy high-power GPU workstations due to:
 1. **Severe Rural Bandwidth Constraints:** Agricultural fields lack low-latency 5G/broadband connectivity required to stream gigabyte-scale hyperspectral datacubes ($>1.2\text{ GB}$ per flight) to remote cloud servers.
@@ -208,7 +208,6 @@ Atmospheric Haze (Beta)       Beta = 0.15                 95.84%                
 ## 4. Deliverables & Repository Inventory
 
 - **Core Engineering Script:** [scripts/edge_optimization_mission_planning.py](file:///d:/TerraSpectra2026/scripts/edge_optimization_mission_planning.py)
-- **Interactive Notebook Generator:** [scripts/generate_day08_notebook.py](file:///d:/TerraSpectra2026/scripts/generate_day08_notebook.py)
 - **Executable Jupyter Notebook:** [notebooks/edge_optimization_mission_planning.ipynb](file:///d:/TerraSpectra2026/notebooks/edge_optimization_mission_planning.ipynb)
 - **Publication Figures (300 DPI):**
   - [reports/figures/edge_quantization_and_hardware_benchmarks.png](file:///d:/TerraSpectra2026/reports/figures/edge_quantization_and_hardware_benchmarks.png): Quantization comparison, Pareto latency frontier, memory footprint, and edge hardware throughput.

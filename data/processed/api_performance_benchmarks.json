@@ -13,14 +13,14 @@
   },
   {
     "endpoint":"POST \/predict\/pixel",
-    "p50_ms":8.6,
-    "p95_ms":12.12,
+    "p50_ms":10.68,
+    "p95_ms":16.92,
     "status":"200 OK"
   },
   {
     "endpoint":"POST \/predict\/batch-64",
-    "p50_ms":31.05,
-    "p95_ms":38.81,
+    "p50_ms":39.44,
+    "p95_ms":49.3,
     "status":"200 OK"
   },
   {

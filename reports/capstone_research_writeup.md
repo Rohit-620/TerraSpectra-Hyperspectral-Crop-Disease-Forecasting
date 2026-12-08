@@ -11,9 +11,9 @@
 
 The **TerraSpectra** research program was launched to address the fundamental limitation of conventional precision agriculture: **the visual symptom lag**. Foliar pathogens (fungal blights, rusts, mildews) compromise plant chloroplasts, cellular turgor, and photosystem electron transport days to weeks before macroscopic chlorosis or necrosis manifests. By the time visual symptoms are spotted by human field scouts or standard broadband RGB/multispectral satellites (e.g., Landsat, Sentinel-2), fungal hyphae have colonized the mesophyll parenchyma, forcing growers into costly, reactive, blanket broadcast chemical spraying.
 
-Across **ten intensive engineering milestones (Days 1 to 10)**, TerraSpectra developed a continuous, physics-grounded, and explainable hyperspectral artificial intelligence framework spanning 200 contiguous spectral bands ($400-2450\text{ nm}$).
+Across **ten core engineering modules**, TerraSpectra developed a continuous, physics-grounded, and explainable hyperspectral artificial intelligence framework spanning 200 contiguous spectral bands ($400-2450\text{ nm}$).
 
-### Core Achievements Across the 10-Day Program:
+### Core Achievements Across the Research Program:
 1. **Sensor Radiometry & Benchmark Acquisition (Dataset Verification):** Rigorous benchmarking establishing airborne NASA AVIRIS Indian Pines ($145 \times 145 \times 200$, $20\text{ m}$ GSD) and Salinas Valley ($512 \times 217 \times 204$, $3.7\text{ m}$ GSD) as dual standards for staple crop disease and phenological stress.
 2. **Structural Tensor Calibration & The Spatial Leakage Proof (Structural Inspection):** Radiometric float scaling ($\rho \in [0, 1]$), removal of atmospheric water vapor bands ($104-108, 150-163, 220$), 3D patch extraction ($k \in \{5, 9, 13\}$), and empirical proof that naive random pixel splits induce $>88\%$ patch overlap between train and test sets due to Tobler's First Law of Geography. Formulation of **Spatial Disjoint Parcel Splitting** via 8-connectivity segmentation.
 3. **Biophysical Indices & Classical Generalization Cliff (Classical Baselines):** Mathematical formulation of 8 diagnostic narrow-band indices ($\text{NDVI}, \text{NDRE}, \text{PRI}, \text{WBI}, \text{MSI}, \text{CRI}_1, \text{MCARI}, \text{SAVI}$) and discovery of the **Generalization Cliff**: classical ML (RF, SVM, KNN) suffers a $-48.7\%$ absolute accuracy collapse when deployed on unseen field parcels.
@@ -27,7 +27,7 @@ Across **ten intensive engineering milestones (Days 1 to 10)**, TerraSpectra dev
 
 ---
 
-## 2. Grand 7-Day Architecture & Benchmark Synthesis
+## 2. Grand Architecture & Benchmark Synthesis
 
 ### 2.1. The Hyperspectral Generalization Cliff & Resolution
 Standard remote sensing literature frequently reports near-perfect classification accuracies ($>98\%$) using naive random pixel-level splits. TerraSpectra proved empirically that this is an artifact of severe spatial autocorrelation leakage:
@@ -150,7 +150,7 @@ Operational throughput benchmarks on standard CPU hardware:
 
 ---
 
-## 6. Complete 10-Day Program Deliverables & Repository Inventory
+## 6. Complete Program Deliverables & Repository Inventory
 
 ```
 TerraSpectra2026/
@@ -177,25 +177,24 @@ TerraSpectra2026/
 │   ├── dataset_verification.py ... decision_support_xai.py
 │   ├── edge_optimization_mission_planning.py
 │   ├── digital_twin_multiscale_fusion.py
-│   ├── multitemporal_forecasting_mlops.py
-│   └── generate_day01_notebook.py ... generate_day10_notebook.py
+│   └── multitemporal_forecasting_mlops.py
 ├── reports/
-│   ├── exploratory_data_analysis.md                                # Days 1 - 3 Summary
-│   ├── deep_learning_pathology_report.md                                # Days 4 - 6 Summary
-│   ├── edge_deployment_digital_twin_report.md                                # Days 7 - 9 Summary
-│   ├── capstone_research_writeup.md                     # Days 1 - 10 Grand Research Synthesis
+│   ├── exploratory_data_analysis.md                  # Phase 1: EDA & Baselines Summary
+│   ├── deep_learning_pathology_report.md             # Phase 2: Deep Learning & Pathology Summary
+│   ├── edge_deployment_digital_twin_report.md        # Phase 3: Edge, Decision Support & Digital Twin
+│   ├── capstone_research_writeup.md                  # Grand Research Synthesis
 │   └── figures/
-│       ├── day01_*.png ... day07_*.png (28 publication figures)
-│       ├── day08_*.png (4 figures: Quantization, Noise, UAV Mission, Telemetry)
-│       ├── day09_*.png (4 figures: Super-Resolution, Yield Impact, Uncertainty, Twin)
+│       ├── hyperspectral_cube_preview.png ... grand_benchmark_synthesis.png (28 figures)
+│       ├── edge_quantization_and_hardware_benchmarks.png ... edge_production_telemetry_and_gis_export.png
+│       ├── satellite_to_hyperspectral_super_resolution.png ... digital_twin_dashboard_and_architecture.png
 │       ├── multitemporal_phenology_and_disease_forecasting.png
 │       ├── fastapi_production_microservice_architecture.png
 │       ├── mlops_sensor_drift_and_model_governance.png
 │       └── capstone_synthesis_and_roi.png
 └── data/processed/
-    ├── day08_*.json / .csv (Edge benchmarks & 645 UAV waypoints)
-    ├── day09_*.json / .csv (Super-res metrics & 39-parcel yield simulation)
-    └── day10_*.json / .csv (Forecasting trajectories, API benchmarks, PSI drift)
+    ├── edge_quantization_benchmark.json / .csv, uav_mission_waypoints.json / .csv
+    ├── spectral_super_resolution_metrics.json / .csv, yield_loss_simulation_summary.json / .csv
+    └── multitemporal_forecast_trajectories.json / .csv, api_performance_benchmarks.json / .csv, sensor_drift_governance_metrics.json / .csv
 ```
 
 ---

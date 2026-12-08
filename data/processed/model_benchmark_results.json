@@ -6,8 +6,8 @@
             "cohens_kappa": 0.8552,
             "macro_f1": 0.8769,
             "weighted_f1": 0.8711,
-            "fit_time_seconds": 3.678,
-            "inference_ms_per_sample": 0.0402,
+            "fit_time_seconds": 3.476,
+            "inference_ms_per_sample": 0.0348,
             "evaluated_classes_count": 16,
             "per_class_metrics": {
                 "Alfalfa": {
@@ -82,8 +82,8 @@
             "cohens_kappa": 0.8592,
             "macro_f1": 0.8871,
             "weighted_f1": 0.8746,
-            "fit_time_seconds": 1.16,
-            "inference_ms_per_sample": 0.0398,
+            "fit_time_seconds": 1.118,
+            "inference_ms_per_sample": 0.0394,
             "evaluated_classes_count": 16,
             "per_class_metrics": {
                 "Alfalfa": {
@@ -158,8 +158,8 @@
             "cohens_kappa": 0.6895,
             "macro_f1": 0.6439,
             "weighted_f1": 0.7158,
-            "fit_time_seconds": 7.187,
-            "inference_ms_per_sample": 2.2901,
+            "fit_time_seconds": 6.669,
+            "inference_ms_per_sample": 2.2612,
             "evaluated_classes_count": 16,
             "per_class_metrics": {
                 "Alfalfa": {
@@ -235,7 +235,7 @@
             "macro_f1": 0.7293,
             "weighted_f1": 0.7667,
             "fit_time_seconds": 0.004,
-            "inference_ms_per_sample": 0.7354,
+            "inference_ms_per_sample": 0.8739,
             "evaluated_classes_count": 16,
             "per_class_metrics": {
                 "Alfalfa": {
@@ -310,8 +310,8 @@
             "cohens_kappa": 0.4509,
             "macro_f1": 0.4923,
             "weighted_f1": 0.517,
-            "fit_time_seconds": 0.016,
-            "inference_ms_per_sample": 0.0025,
+            "fit_time_seconds": 0.013,
+            "inference_ms_per_sample": 0.0017,
             "evaluated_classes_count": 16,
             "per_class_metrics": {
                 "Alfalfa": {
@@ -388,8 +388,8 @@
             "cohens_kappa": 0.293,
             "macro_f1": 0.3777,
             "weighted_f1": 0.3517,
-            "fit_time_seconds": 2.818,
-            "inference_ms_per_sample": 0.0329,
+            "fit_time_seconds": 3.257,
+            "inference_ms_per_sample": 0.0254,
             "evaluated_classes_count": 9,
             "per_class_metrics": {
                 "Corn-notill": {
@@ -436,8 +436,8 @@
             "cohens_kappa": 0.2903,
             "macro_f1": 0.3652,
             "weighted_f1": 0.3442,
-            "fit_time_seconds": 0.903,
-            "inference_ms_per_sample": 0.0355,
+            "fit_time_seconds": 0.999,
+            "inference_ms_per_sample": 0.0379,
             "evaluated_classes_count": 9,
             "per_class_metrics": {
                 "Corn-notill": {
@@ -484,8 +484,8 @@
             "cohens_kappa": 0.2234,
             "macro_f1": 0.3465,
             "weighted_f1": 0.3037,
-            "fit_time_seconds": 3.959,
-            "inference_ms_per_sample": 1.8392,
+            "fit_time_seconds": 4.417,
+            "inference_ms_per_sample": 1.9679,
             "evaluated_classes_count": 9,
             "per_class_metrics": {
                 "Corn-notill": {
@@ -533,7 +533,7 @@
             "macro_f1": 0.3165,
             "weighted_f1": 0.304,
             "fit_time_seconds": 0.003,
-            "inference_ms_per_sample": 0.0917,
+            "inference_ms_per_sample": 0.1003,
             "evaluated_classes_count": 9,
             "per_class_metrics": {
                 "Corn-notill": {
@@ -580,7 +580,7 @@
             "cohens_kappa": 0.0689,
             "macro_f1": 0.1977,
             "weighted_f1": 0.1727,
-            "fit_time_seconds": 0.011,
+            "fit_time_seconds": 0.012,
             "inference_ms_per_sample": 0.0014,
             "evaluated_classes_count": 9,
             "per_class_metrics": {

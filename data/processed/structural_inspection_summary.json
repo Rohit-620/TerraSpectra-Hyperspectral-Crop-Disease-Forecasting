@@ -1,6 +1,6 @@
 {
-    "milestone": "Structural Inspection & Patching",
-    "timestamp": "2026-11-14 18:29:30",
+    "milestone": "Structural Inspection - Structural Inspection & Spatial-Spectral Representation",
+    "timestamp": "2026-12-06 14:23:24",
     "tensors": {
         "indian_pines_raw": {
             "name": "Indian Pines Raw Cube",

@@ -1,6 +1,7 @@
 """TerraSpectra App module."""
 
 import os
+import sys
 import json
 import time
 import numpy as np
@@ -19,6 +20,8 @@ st.set_page_config(
 )
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 RAW_DATA_DIR = os.path.join(BASE_DIR, "data", "raw")
 PROC_DATA_DIR = os.path.join(BASE_DIR, "data", "processed")
 FIG_DIR = os.path.join(BASE_DIR, "reports", "figures")
@@ -107,7 +110,6 @@ def compute_indices(cube_refl, wavelengths):
     }
 
 def main():
-    st.sidebar.image("https://raw.githubusercontent.com/google-deepmind/antigravity/main/docs/assets/logo.png", width=120) if False else None
     st.sidebar.title(" TerraSpectra Digital Twin")
     st.sidebar.markdown("**Intelligent Crop Health & Hyperspectral Remote Sensing Portal**")
 

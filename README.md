@@ -68,9 +68,9 @@ TerraSpectra2026/
 │   └── prometheus/
 │       └── prometheus.yml
 ├── docs/
+│   ├── DEVELOPMENT_ROADMAP.md
 │   ├── PROJECT_AUDIT.md
 │   ├── PROJECT_PROGRESS.md
-│   ├── REMAINING_15_DAY_PLAN.md
 │   ├── crop_disease_detection_forecasting.md
 │   ├── dataset_documentation.md
 │   ├── decision_support_xai_deployment.md

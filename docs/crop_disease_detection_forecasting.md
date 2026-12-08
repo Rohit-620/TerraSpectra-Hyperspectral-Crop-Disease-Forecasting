@@ -44,7 +44,7 @@ To overcome these fundamental barriers, Crop Pathology delivers:
    - Red Edge absorption ($705-725\text{ nm}$) and first derivative peak ($4.19\%$).
    - Shortwave Infrared water absorption ($1240\text{ nm}, 1660\text{ nm}$).
 6. **Publication Figures & Modular Deliverables:**
-   Complete pipeline script ([scripts/crop_disease_detection_forecasting.py](file:///d:/TerraSpectra2026/scripts/crop_disease_detection_forecasting.py)), interactive notebook ([notebooks/crop_disease_detection_forecasting.ipynb](file:///d:/TerraSpectra2026/notebooks/crop_disease_detection_forecasting.ipynb)), notebook generator ([scripts/generate_day06_notebook.py](file:///d:/TerraSpectra2026/scripts/generate_day06_notebook.py)), 4 publication-quality multi-panel visualizations (300 DPI) in [reports/figures/](file:///d:/TerraSpectra2026/reports/figures/), and 6 structured analytical datasets in [data/processed/](file:///d:/TerraSpectra2026/data/processed/).
+   Complete pipeline script ([scripts/crop_disease_detection_forecasting.py](file:///d:/TerraSpectra2026/scripts/crop_disease_detection_forecasting.py)), interactive notebook ([notebooks/crop_disease_detection_forecasting.ipynb](file:///d:/TerraSpectra2026/notebooks/crop_disease_detection_forecasting.ipynb)), 4 publication-quality multi-panel visualizations (300 DPI) in [reports/figures/](file:///d:/TerraSpectra2026/reports/figures/), and 6 structured analytical datasets in [data/processed/](file:///d:/TerraSpectra2026/data/processed/).
 
 ---
 
@@ -290,7 +290,6 @@ Four publication-grade multi-panel figures were generated and saved at 300 DPI i
 ### Crop Disease Detection & Forecasting
 - **Production Pipeline Script:** [scripts/crop_disease_detection_forecasting.py](file:///d:/TerraSpectra2026/scripts/crop_disease_detection_forecasting.py)
 - **Interactive Jupyter Notebook:** [notebooks/crop_disease_detection_forecasting.ipynb](file:///d:/TerraSpectra2026/notebooks/crop_disease_detection_forecasting.ipynb)
-- **Notebook Generator Script:** [scripts/generate_day06_notebook.py](file:///d:/TerraSpectra2026/scripts/generate_day06_notebook.py)
 - **Comprehensive Documentation:** [docs/crop_disease_detection_forecasting.md](file:///d:/TerraSpectra2026/docs/crop_disease_detection_forecasting.md)
 - **Processed Analytical Datasets in `data/processed/`:**
   - [data/processed/disease_severity_summary.json](file:///d:/TerraSpectra2026/data/processed/disease_severity_summary.json)

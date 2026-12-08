@@ -217,7 +217,6 @@ All code, data, figures, and notebooks for Classical Baselines have been generat
 
 ### 7.1. Executable Scripts
 - `scripts/spectral_indices_classical_baselines.py`: Production end-to-end pipeline computing 8 biophysical indices, SAM matrices, dataset partitioning, classical ML benchmarking, RF band ranking, and publication figure generation.
-- `scripts/generate_day03_notebook.py`: Automated reproducible notebook generator.
 
 ### 7.2. Processed Data & Metadata (`data/processed/`)
 - `data/processed/vegetation_indices_summary.csv`: Class-by-class statistical summary (mean, std, median, 5th, 95th percentiles) for NDVI, NDRE, PRI, WBI, MSI, CRI1, MCARI, and SAVI across 16 agricultural classes.
