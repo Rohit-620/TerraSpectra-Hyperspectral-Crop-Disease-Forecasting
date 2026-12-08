@@ -1,0 +1,204 @@
+{
+  "dataset": "Indian Pines Corrected (145x145x200)",
+  "split_name": "disjoint_parcel_3way",
+  "patch_size": 9,
+  "pca_components": 30,
+  "pca_explained_variance_sum": 0.9879,
+  "preprocessors": {
+    "1d": "preprocessor_1d.joblib",
+    "2d_pca": "preprocessor_2d_pca30.joblib"
+  },
+  "preprocessor_configs": {
+    "1d": {
+      "use_scaler": true,
+      "pca_components": null,
+      "whiten_pca": false,
+      "random_state": 42,
+      "n_features_in": 200,
+      "pca_explained_variance_sum": null
+    },
+    "2d_pca": {
+      "use_scaler": true,
+      "pca_components": 30,
+      "whiten_pca": false,
+      "random_state": 42,
+      "n_features_in": 200,
+      "pca_explained_variance_sum": 0.9879307746887207
+    }
+  },
+  "class_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "class_names": {
+    "1": "Alfalfa",
+    "2": "Corn-notill",
+    "3": "Corn-mintill",
+    "4": "Corn",
+    "5": "Grass-pasture",
+    "6": "Grass-trees",
+    "7": "Grass-pasture-mowed",
+    "8": "Hay-windrowed",
+    "9": "Oats",
+    "10": "Soybean-notill",
+    "11": "Soybean-mintill",
+    "12": "Soybean-clean",
+    "13": "Wheat",
+    "14": "Woods",
+    "15": "Buildings-Grass-Trees-Drives",
+    "16": "Stone-Steel-Towers"
+  },
+  "best_val_model_key": "spatial_2dcnn_balanced",
+  "models": {
+    "spectral_1dcnn_balanced": {
+      "display_name": "Spectral 1D-CNN (Weighted)",
+      "architecture": "Spectral1DCNN",
+      "artifact_filename": "spectral_1dcnn_balanced.pt",
+      "preprocessor_filename": "preprocessor_1d.joblib",
+      "input_type": "spectral_1d",
+      "patch_size": null,
+      "model_kwargs": {
+        "in_bands": 200,
+        "num_classes": 16,
+        "dropout": 0.35
+      },
+      "parameter_count": 103440,
+      "best_epoch": 20,
+      "epochs": 20,
+      "class_weight_mode": "balanced",
+      "fit_time_seconds": 43.1061,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.4025,
+        "average_accuracy_aa": 0.5582,
+        "cohens_kappa": 0.3339,
+        "macro_f1": 0.4448,
+        "weighted_f1": 0.4113,
+        "inference_ms_per_sample": 0.0867
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.3396,
+        "average_accuracy_aa": 0.5091,
+        "cohens_kappa": 0.2684,
+        "macro_f1": 0.394,
+        "weighted_f1": 0.3397,
+        "inference_ms_per_sample": 0.0889
+      }
+    },
+    "spatial_2dcnn_balanced": {
+      "display_name": "Spatial 2D-CNN (Weighted)",
+      "architecture": "Spatial2DCNN",
+      "artifact_filename": "spatial_2dcnn_balanced.pt",
+      "preprocessor_filename": "preprocessor_2d_pca30.joblib",
+      "input_type": "spatial_patch_2d",
+      "patch_size": 9,
+      "model_kwargs": {
+        "in_channels": 30,
+        "num_classes": 16,
+        "dropout": 0.35
+      },
+      "parameter_count": 258000,
+      "best_epoch": 6,
+      "epochs": 20,
+      "class_weight_mode": "balanced",
+      "fit_time_seconds": 445.3715,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.6678,
+        "average_accuracy_aa": 0.7238,
+        "cohens_kappa": 0.597,
+        "macro_f1": 0.6352,
+        "weighted_f1": 0.6634,
+        "inference_ms_per_sample": 0.3376
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.2555,
+        "average_accuracy_aa": 0.5056,
+        "cohens_kappa": 0.1766,
+        "macro_f1": 0.3802,
+        "weighted_f1": 0.2266,
+        "inference_ms_per_sample": 0.3437
+      }
+    },
+    "spectral_1dcnn_unweighted": {
+      "display_name": "Spectral 1D-CNN (Unweighted)",
+      "architecture": "Spectral1DCNN",
+      "artifact_filename": "spectral_1dcnn_unweighted.pt",
+      "preprocessor_filename": "preprocessor_1d.joblib",
+      "input_type": "spectral_1d",
+      "patch_size": null,
+      "model_kwargs": {
+        "in_bands": 200,
+        "num_classes": 16,
+        "dropout": 0.35
+      },
+      "parameter_count": 103440,
+      "best_epoch": 18,
+      "epochs": 20,
+      "class_weight_mode": "none",
+      "fit_time_seconds": 46.4477,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.4839,
+        "average_accuracy_aa": 0.523,
+        "cohens_kappa": 0.4058,
+        "macro_f1": 0.4861,
+        "weighted_f1": 0.5135,
+        "inference_ms_per_sample": 0.0855
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.3575,
+        "average_accuracy_aa": 0.4671,
+        "cohens_kappa": 0.2852,
+        "macro_f1": 0.4191,
+        "weighted_f1": 0.3508,
+        "inference_ms_per_sample": 0.0835
+      }
+    },
+    "spatial_2dcnn_unweighted": {
+      "display_name": "Spatial 2D-CNN (Unweighted)",
+      "architecture": "Spatial2DCNN",
+      "artifact_filename": "spatial_2dcnn_unweighted.pt",
+      "preprocessor_filename": "preprocessor_2d_pca30.joblib",
+      "input_type": "spatial_patch_2d",
+      "patch_size": 9,
+      "model_kwargs": {
+        "in_channels": 30,
+        "num_classes": 16,
+        "dropout": 0.35
+      },
+      "parameter_count": 258000,
+      "best_epoch": 13,
+      "epochs": 20,
+      "class_weight_mode": "none",
+      "fit_time_seconds": 147.1619,
+      "val_metrics": {
+        "overall_accuracy_oa": 0.6405,
+        "average_accuracy_aa": 0.7073,
+        "cohens_kappa": 0.5649,
+        "macro_f1": 0.6276,
+        "weighted_f1": 0.6379,
+        "inference_ms_per_sample": 0.3434
+      },
+      "test_metrics": {
+        "overall_accuracy_oa": 0.2438,
+        "average_accuracy_aa": 0.4787,
+        "cohens_kappa": 0.1665,
+        "macro_f1": 0.3779,
+        "weighted_f1": 0.2209,
+        "inference_ms_per_sample": 0.3437
+      }
+    }
+  }
+}
