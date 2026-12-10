@@ -1,6 +1,6 @@
 # ==============================================================================
-# TerraSpectra: Intelligent Hyperspectral Remote Sensing & Crop Disease Platform
-# Production Multi-Stage Hardened Container
+# TerraSpectra: Hyperspectral Crop Classification & Spectral Analytics
+# Production Hardened Container
 # ==============================================================================
 
 FROM python:3.13-slim AS base
@@ -8,7 +8,7 @@ FROM python:3.13-slim AS base
 # Prevent Python from writing .pyc files and enable unbuffered logging
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/workspace \
+    PYTHONPATH=/workspace/src:/workspace \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
@@ -29,7 +29,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 RUN groupadd -g 10001 appgroup && \
     useradd -u 10001 -g appgroup -s /bin/bash -m appuser
 
-# Copy application source code and calibrated data assets
+# Copy application source code, reusable package, models, and processed data assets
+COPY pyproject.toml /workspace/
+COPY src/ /workspace/src/
+COPY models/ /workspace/models/
 COPY app/ /workspace/app/
 COPY scripts/ /workspace/scripts/
 COPY docs/ /workspace/docs/
@@ -49,5 +52,5 @@ EXPOSE 8501
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
 
-# Default command starts the high-throughput FastAPI REST microservice
+# Default command starts the FastAPI REST microservice
 CMD ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]

@@ -28,6 +28,8 @@ def test_dockerfile_configuration():
         content = f.read()
 
     assert "FROM python:3.13-slim" in content
+    assert "COPY src/ /workspace/src/" in content
+    assert "COPY models/ /workspace/models/" in content
     assert "useradd" in content and "appuser" in content, "Non-root user must be configured"
     assert "USER appuser" in content
     assert "EXPOSE 8000" in content
@@ -45,11 +47,13 @@ def test_docker_compose_configuration():
     assert "services" in compose_data
     services = compose_data["services"]
     assert "terraspectra-api" in services
+    assert "terraspectra-frontend" in services
     assert "terraspectra-digital-twin" in services
     assert "terraspectra-prometheus" in services
 
     # Verify ports
     assert "8000:8000" in services["terraspectra-api"]["ports"]
+    assert "5173:80" in services["terraspectra-frontend"]["ports"]
     assert "8501:8501" in services["terraspectra-digital-twin"]["ports"]
     assert "9090:9090" in services["terraspectra-prometheus"]["ports"]
 
@@ -99,4 +103,5 @@ def test_ci_workflow():
     assert "jobs" in ci_data
     assert "lint" in ci_data["jobs"]
     assert "test" in ci_data["jobs"]
+    assert "frontend-build" in ci_data["jobs"]
     assert "docker-build" in ci_data["jobs"]

@@ -31,9 +31,7 @@ jobs:
 
       - name: Run Flake8 Code Inspection
         run: |
-          # stop the build if there are Python syntax errors or undefined names
           flake8 src app scripts tests --count --select=E9,F63,F7,F82 --show-source --statistics
-          # exit-zero treats all errors as warnings. Max line length 127
           flake8 src app scripts tests --count --exit-zero --max-complexity=15 --max-line-length=127 --statistics
 
   test:
@@ -59,10 +57,29 @@ jobs:
         run: |
           pytest tests/ --cov=src --cov=app --cov=scripts --cov-report=xml --cov-report=term-missing -v
 
+  frontend-build:
+    name: React + Vite Frontend Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install & Build Frontend
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+
   docker-build:
     name: Container Build & Verification
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test, frontend-build]
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
