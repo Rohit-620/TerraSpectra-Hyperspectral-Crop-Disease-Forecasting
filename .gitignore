@@ -20,6 +20,7 @@ env/
 # Environment Variables
 .env
 .env.*
+!.env.example
 
 # Hyperspectral datasets - large files
 data/raw/
@@ -48,3 +49,8 @@ checkpoints/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
