@@ -93,10 +93,32 @@ def cmd_diagnose(args):
     indices = compute_spectral_indices_vector(spec, wavelengths)
     dsi, stage_id, ci_95, dosage = compute_composite_dsi_from_indices(indices)
 
+    ml_summary = {}
+    selected_manifest = os.path.join(BASE_DIR, "models", "selected_model.json")
+    if os.path.exists(selected_manifest):
+        try:
+            src_dir = os.path.join(BASE_DIR, "src")
+            if src_dir not in sys.path:
+                sys.path.insert(0, src_dir)
+            from terraspectra.inference import TerraSpectraPredictor
+            predictor = TerraSpectraPredictor.from_project_root(BASE_DIR)
+            ml_out = predictor.predict_pixel(spec, top_k=3, input_unit="reflectance")
+            ml_summary = {
+                "model_key": ml_out["model_key"],
+                "model_display_name": ml_out["model_display_name"],
+                "predicted_class_id": ml_out["predicted_class_id"],
+                "predicted_class_name": ml_out["predicted_class_name"],
+                "confidence": ml_out["confidence"],
+                "top_k_predictions": ml_out["top_k_predictions"],
+            }
+        except Exception:
+            ml_summary = {}
+
     result = {
         "coordinate": [x, y],
         "crop_type": args.crop,
         "data_source": data_source,
+        **ml_summary,
         "disease_severity_index": round(dsi, 4),
         "stage_id": stage_id,
         "stage_name": DISEASE_STAGES[stage_id],
@@ -109,12 +131,14 @@ def cmd_diagnose(args):
     if args.json:
         print(json.dumps(result, indent=2))
     else:
-        print(f"=== TerraSpectra Pathology Diagnosis @ ({x}, {y}) ===")
-        print(f"  Crop: {args.crop}")
-        print(f"  Disease Severity Index (DSI): {dsi:.4f}")
-        print(f"  Clinical Stage: {DISEASE_STAGES[stage_id]}")
-        print(f"  95% Conformal Confidence Interval: [{ci_95[0]:.4f}, {ci_95[1]:.4f}]")
-        print(f"  VRA Fungicide Dosage: {dosage:.2f} L/ha")
+        print(f"=== TerraSpectra Diagnosis @ ({x}, {y}) ===")
+        print(f"  Crop Context: {args.crop}")
+        if ml_summary:
+            print(f"  ML Model ({ml_summary['model_display_name']}): {ml_summary['predicted_class_name']} (p={ml_summary['confidence']:.3f})")
+        print(f"  Auxiliary DSI Indicator: {dsi:.4f}")
+        print(f"  Auxiliary Stage: {DISEASE_STAGES[stage_id]}")
+        print(f"  95% Interval: [{ci_95[0]:.4f}, {ci_95[1]:.4f}]")
+        print(f"  VRA Dosage Heuristic: {dosage:.2f} L/ha")
         print(f"  Agronomic Action: {ACTION_RECOMMENDATIONS[stage_id]}")
         print("  Key Diagnostic Indices:")
         for idx_name, val in result["biophysical_indices"].items():
