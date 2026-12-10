@@ -65,31 +65,31 @@ Comparing the engineering requirements against the repository audit ([docs/PROJE
 - Validate input spectra (200 bands, finite values, reflectance bounds) and return predicted crop class ID/name, top-k probabilities, confidence score, and auxiliary biophysical spectral stress indicators.
 - **Outputs:** `src/terraspectra/inference.py`, `tests/test_inference.py`.
 
-### Milestone 8 – Backend Foundation Refactoring (`app/api.py`)
+### Milestone 8 – Backend Foundation Refactoring (`app/api.py`) *(Completed)*
 - Load `TerraSpectraPredictor` during FastAPI `lifespan` startup.
 - Update `GET /health` and `GET /model/metadata` to report real loaded model artifacts, metrics, and honest scientific scope.
 
-### Milestone 9 – Backend Prediction Endpoints & Error Handling
+### Milestone 9 – Backend Prediction Endpoints & Error Handling *(Completed)*
 - Upgrade `POST /predict/pixel` and `POST /predict/batch` to run real trained model inference via `TerraSpectraPredictor`.
 - Reject malformed inputs (`!= 200` bands, `NaN`/`Inf`, out-of-bounds coordinates, empty payloads) with clean HTTP `400`/`422` errors.
 
-### Milestone 10 – Frontend Dashboard Foundation (React + Vite)
+### Milestone 10 – Frontend Dashboard Foundation (React + Vite) *(Completed)*
 - Scaffold `frontend/` using **React + Vite** (`src/api/`, `src/components/`, `src/pages/`).
 - Implement dataset overview, scene coordinate picker / spectrum upload, and navigation tabs.
 
-### Milestone 11 – Dashboard Visualizations & Model Insights
+### Milestone 11 – Dashboard Visualizations & Model Insights *(Completed)*
 - Add interactive 200-band reflectance plots (`400–2450 nm`), prediction probability bars, auxiliary biophysical indicators, and real benchmark/confusion matrix views.
 
-### Milestone 12 – Frontend and Backend Live Integration
+### Milestone 12 – Frontend and Backend Live Integration *(Completed)*
 - Connect React + Vite frontend (`frontend/`) to FastAPI (`http://localhost:8000`) via `VITE_API_BASE_URL` and verify end-to-end workflows in the browser.
 
-### Milestone 13 – End-to-End Testing, Edge-Case Hardening & Optimization
+### Milestone 13 – End-to-End Testing, Edge-Case Hardening & Optimization *(Completed)*
 - Expand `tests/` to verify preprocessing parity, real model loading, invalid API inputs, and frontend/backend output consistency.
 - Run `npm run build`, `pytest tests/ -v --cov`, `flake8`, and live latency benchmarks.
 
-### Milestone 14 – Documentation Correction & Deployment Preparation
+### Milestone 14 – Documentation Correction & Deployment Preparation *(Completed)*
 - Update `README.md` and `docs/PROJECT_PROGRESS.md` with verified metrics, architecture diagrams, and honest scientific scope.
 - Update `Dockerfile` / `docker-compose.yml` to package `src/`, `models/`, and `frontend/`.
 
-### Milestone 15 – Final End-to-End Verification & Release
-- Run final full-stack verification, clean up temporary/cache files, and tag/push final release on `main`.
+### Milestone 15 – Final End-to-End Verification & Release *(Completed)*
+- Run final full-stack verification, clean up temporary/cache files, and finalize release on `main`.

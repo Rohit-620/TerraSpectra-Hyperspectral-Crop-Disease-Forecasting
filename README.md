@@ -1,169 +1,91 @@
-# TerraSpectra: Intelligent Crop Disease Detection & Forecasting
+# TerraSpectra: Hyperspectral Crop Classification & Spectral Stress Analytics
 
 ## Overview
 
-TerraSpectra is an AI-driven agricultural remote sensing system leveraging hyperspectral imaging and machine learning to analyze crop health, identify disease conditions, and support precision intervention.
+TerraSpectra is an end-to-end hyperspectral remote sensing and machine learning platform built around the **AVIRIS Indian Pines** (`145×145×200`, 16 crop/land-cover classes) and **AVIRIS Salinas Valley** (`512×217×204`, 16 crop/weed/phenology classes) benchmarks.
 
-Unlike conventional RGB imaging, hyperspectral imaging captures narrow, contiguous spectral bands across the Visible, Near-Infrared (NIR), and Shortwave-Infrared (SWIR) domains, revealing biochemical shifts associated with crop stress and pathology.
+The platform pairs a leakage-free training/evaluation pipeline (`src/terraspectra/`) with a production **FastAPI** inference microservice (`app/api.py`), a **React + Vite** interactive analytics dashboard (`frontend/`), a unified CLI (`scripts/cli.py`), and containerized deployment manifests.
 
-## Key Research Objectives
+> **Scientific Scope & Dataset Integrity:**
+> - Supervised ML/DL classification models are trained and evaluated strictly on **real 16-class AVIRIS Indian Pines crop and land-cover labels** under **3-way Disjoint Parcel + Spatial Sub-block splitting** (preventing spatial autocorrelation leakage).
+> - Neither AVIRIS Indian Pines (single-date June 1992) nor Salinas Valley (single-date October 1998) contains verified pathogen/disease ground-truth labels, multi-temporal observations, geospatial CRS, or paired Sentinel-2 imagery.
+> - Narrowband biophysical vegetation indices (`NDVI`, `NDRE`, `PRI`, `PSRI`, `WBI`, `NDWI`, `MCARI`, `SAVI`, `REIP`) are computed as **auxiliary spectral stress indicators**, and the DSI/VRA/epidemic trajectory endpoints are **exploratory parameterized simulations**.
 
-- Characterize hyperspectral signatures of healthy and stressed crops across VIS-NIR-SWIR wavelengths.
-- Extract diagnostic narrowband biophysical vegetation indices (NDVI, NDRE, PRI, PSRI, NDWI).
-- Mitigate spatial autocorrelation leakage through spatial disjoint parcel partitioning.
-- Develop and evaluate machine learning, deep learning, and transformer architectures.
-- Index disease severity stages and simulate epidemiological spatiotemporal progression.
-- Provide explainable decision support and variable-rate fungicide prescription.
-- Optimize edge deployment via INT8 quantization and UAV mission planning.
-- Implement multi-scale satellite-to-hyperspectral super-resolution within an agricultural digital twin.
-- Deploy a production RESTful FastAPI microservice with MLOps sensor drift governance.
+## Verified Model Benchmark Highlights (Indian Pines, 13 Saved Models)
 
-## Technical Architecture & Modules
+| Model | Paradigm | Single-Spectrum | Val Macro-F1 | Disjoint Test Macro-F1 | Disjoint Test OA | Random Split Macro-F1 (Leaky) | Latency / Sample |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Random Forest (Unweighted)** *(Selected)* | Classical ML | Yes | 0.4955 | **0.5056** | **0.4141** | 0.8730 | 0.0532 ms |
+| **Extra Trees (Balanced)** *(Fallback)* | Classical ML | Yes | 0.5424 | 0.4899 | 0.4069 | 0.8764 | 0.0746 ms |
+| **Random Forest (Balanced)** | Classical ML | Yes | 0.5477 | 0.4635 | 0.3835 | 0.8707 | 0.0827 ms |
+| **SVM-RBF (Balanced)** | Classical ML | Yes | 0.5061 | 0.4482 | 0.3406 | 0.8726 | 0.7093 ms |
+| **Spectral 1D-CNN (Unweighted)** | 1D/2D CNN | Yes | 0.4861 | 0.4191 | 0.3575 | 0.7867 | 0.0484 ms |
+| **HybridSN 3D-2D (Weighted)** | 3D-CNN / Hybrid | 9×9 Patch | 0.5738 | 0.3839 | 0.2524 | 0.9995 | 0.2464 ms |
+| **Spatial 2D-CNN (Weighted)** | 1D/2D CNN | 9×9 Patch | 0.6352 | 0.3802 | 0.2555 | 0.9981 | 0.2877 ms |
+| **Spatial-Spectral 3D-CNN (Weighted)** | 3D-CNN | 9×9 Patch | 0.5232 | 0.3553 | 0.2381 | 0.9848 | 0.2437 ms |
+| **SpectralFormer ViT (Weighted)** | Transformer | 9×9 Patch | 0.5456 | 0.3492 | 0.2489 | 0.9931 | 0.0782 ms |
 
-| Module | Core Deliverables & Technical Scope | Documentation & Notebooks |
-|---|---|---|
-| **Data Ingestion & Sensor Profiling** | Sensor benchmarking (AVIRIS Indian Pines, Salinas Valley), radiometric calibration, atmospheric water absorption band removal. | [docs/dataset_documentation.md](file:///d:/TerraSpectra2026/docs/dataset_documentation.md)<br>[notebooks/dataset_exploration.ipynb](file:///d:/TerraSpectra2026/notebooks/dataset_exploration.ipynb) |
-| **Structural Ingestion & Spatial Partitioning** | 3D tensor formatting, spectrometer calibration, patch extraction engine, spatial autocorrelation leakage audit, 39-parcel disjoint partitioning. | [docs/structural_inspection_patching.md](file:///d:/TerraSpectra2026/docs/structural_inspection_patching.md)<br>[notebooks/structural_inspection_patching.ipynb](file:///d:/TerraSpectra2026/notebooks/structural_inspection_patching.ipynb) |
-| **Biophysical Indices & Classical Baselines** | Narrowband vegetation indices, Spectral Angle Mapper geometry, classical model benchmarking (RF, SVM, KNN), spatial generalization analysis. | [docs/spectral_indices_classical_baselines.md](file:///d:/TerraSpectra2026/docs/spectral_indices_classical_baselines.md)<br>[notebooks/spectral_indices_classical_baselines.ipynb](file:///d:/TerraSpectra2026/notebooks/spectral_indices_classical_baselines.ipynb) |
-| **Spatial-Spectral Deep Learning** | 1D-CNN, 2D-CNN, 3D-CNN, and HybridSN architectures on reduced spectral components, full-scene thematic inference. | [docs/spatial_spectral_deep_learning.md](file:///d:/TerraSpectra2026/docs/spatial_spectral_deep_learning.md)<br>[notebooks/deep_learning_spatial_spectral.ipynb](file:///d:/TerraSpectra2026/notebooks/deep_learning_spatial_spectral.ipynb) |
-| **Transformers & Self-Supervised Foundation** | SpectralFormer Vision Transformer, Hyperspectral Masked Autoencoders (HS-MAE), CORAL cross-scene domain adaptation. | [docs/transformers_self_supervised_learning.md](file:///d:/TerraSpectra2026/docs/transformers_self_supervised_learning.md)<br>[notebooks/transformers_self_supervised_learning.ipynb](file:///d:/TerraSpectra2026/notebooks/transformers_self_supervised_learning.ipynb) |
-| **Pathology Staging & Epidemiological Modeling** | Biophysical Composite Disease Severity Index (DSI), pre-visual stress detection, 2D reaction-diffusion epidemic forecasting. | [docs/crop_disease_detection_forecasting.md](file:///d:/TerraSpectra2026/docs/crop_disease_detection_forecasting.md)<br>[notebooks/crop_disease_detection_forecasting.ipynb](file:///d:/TerraSpectra2026/notebooks/crop_disease_detection_forecasting.ipynb) |
-| **Explainable AI & Variable-Rate Prescription** | Integrated Gradients, TreeSHAP spectral attribution, Economic Injury Level modeling, Variable-Rate Application (VRA) prescription. | [docs/decision_support_xai_deployment.md](file:///d:/TerraSpectra2026/docs/decision_support_xai_deployment.md)<br>[notebooks/decision_support_xai_deployment.ipynb](file:///d:/TerraSpectra2026/notebooks/decision_support_xai_deployment.ipynb) |
-| **Edge Optimization & Drone Mission Planning** | Dynamic INT8 quantization, sensor noise robustness testing, Boustrophedon autonomous UAV flight path generation, GeoJSON export. | [docs/edge_optimization_mission_planning.md](file:///d:/TerraSpectra2026/docs/edge_optimization_mission_planning.md)<br>[notebooks/edge_optimization_mission_planning.ipynb](file:///d:/TerraSpectra2026/notebooks/edge_optimization_mission_planning.ipynb) |
-| **Digital Twin & Multiscale Fusion** | Satellite-to-hyperspectral super-resolution (Satellite2HyperNet), Radiation-Use Efficiency crop yield loss modeling, conformal scouting route optimization, Streamlit dashboard. | [docs/digital_twin_multiscale_fusion.md](file:///d:/TerraSpectra2026/docs/digital_twin_multiscale_fusion.md)<br>[notebooks/digital_twin_multiscale_fusion.ipynb](file:///d:/TerraSpectra2026/notebooks/digital_twin_multiscale_fusion.ipynb) |
-| **Production Microservice & MLOps Governance** | Phenology-coupled progression modeling, asynchronous RESTful FastAPI microservice, Population Stability Index (PSI) drift monitoring. | [docs/multitemporal_forecasting_mlops.md](file:///d:/TerraSpectra2026/docs/multitemporal_forecasting_mlops.md)<br>[notebooks/multitemporal_forecasting_mlops.ipynb](file:///d:/TerraSpectra2026/notebooks/multitemporal_forecasting_mlops.ipynb) |
-| **Production Containerization & Orchestration** | Hardened multi-stage Docker containerization, multi-service Docker Compose, Kubernetes cloud/edge manifests (HPA), Prometheus observability, and GitHub Actions CI/CD automation. | [docs/production_deployment_release.md](file:///d:/TerraSpectra2026/docs/production_deployment_release.md) |
+*Key finding:* Random pixel splitting inflates Macro-F1 by `+0.30` to `+0.64` via spatial autocorrelation leakage. On unseen disjoint test parcels, `Random Forest (Unweighted)` achieves the strongest generalization (`0.5056` Macro-F1, `-0.0101` Val→Test gap) and is configured in [models/selected_model.json](file:///d:/TerraSpectra2026/models/selected_model.json).
 
-## Technical Stack
+## Architecture & Core Components
 
-- **Language:** Python
-- **Scientific Computing:** NumPy, SciPy, Pandas
-- **Machine Learning & Deep Learning:** Scikit-learn, PyTorch
-- **Image & Spectral Processing:** OpenCV, Spectral Python
-- **Visualization:** Matplotlib, Seaborn
-- **Application Services:** FastAPI, Streamlit, Uvicorn
+- **Leakage-Free Core Package (`src/terraspectra/`):**
+  - [data_audit.py](file:///d:/TerraSpectra2026/src/terraspectra/data_audit.py): Tensor quality verification & per-class 8-connected parcel coverage audit.
+  - [preprocessing.py](file:///d:/TerraSpectra2026/src/terraspectra/preprocessing.py): 3-way Disjoint Parcel + Spatial Sub-block splitting, radiometric scaling, and train-only `StandardScaler` / `PCA-30`.
+  - [features.py](file:///d:/TerraSpectra2026/src/terraspectra/features.py): 10 narrowband biophysical/REIP features, Top-K band selection, and `SpectralFeaturePipeline`.
+  - [baselines.py](file:///d:/TerraSpectra2026/src/terraspectra/baselines.py): Scikit-learn classical baselines training, evaluation, and persistence.
+  - [models/](file:///d:/TerraSpectra2026/src/terraspectra/models/__init__.py): PyTorch `Spectral1DCNN`, `Spatial2DCNN`, `SpatialSpectral3DCNN`, `HybridSN`, and `SpectralFormer` with weighted `CrossEntropyLoss` and validation-only checkpointing.
+  - [evaluation.py](file:///d:/TerraSpectra2026/src/terraspectra/evaluation.py): Unified 13-model generalization audit, 16-class confusion matrices, and selection manifest generation.
+  - [inference.py](file:///d:/TerraSpectra2026/src/terraspectra/inference.py): `TerraSpectraPredictor` serving `.joblib` and `.pt` models with strict 200-band/bounds/NaN validation.
+- **FastAPI Backend ([app/api.py](file:///d:/TerraSpectra2026/app/api.py)):**
+  - `GET /health`, `GET /model/metadata`, `GET /dataset/overview`, `GET /dataset/scene-preview`, `GET /dataset/pixel-spectrum`, `GET /models/benchmarks`
+  - `POST /predict/pixel`, `POST /predict/batch` (backed by `TerraSpectraPredictor` with HTTP `400`/`422` validation)
+  - `POST /forecast/trajectory`, `POST /scouting/optimize`, `POST /governance/drift-audit`, `GET /metrics`
+- **React + Vite Interactive Dashboard (`frontend/`):**
+  - Overview & Dataset audit, interactive `145×145` Indian Pines scene canvas & 200-band (`400–2450 nm`) spectral inspector, Top-K probabilities, 13-model leaderboard & 16×16 confusion matrix heatmap, and agronomic/PSI drift tools.
+  - Legacy Streamlit prototype remains available at [app/app.py](file:///d:/TerraSpectra2026/app/app.py).
 
-## Project Structure
+## Quickstart
 
-```
-TerraSpectra2026/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── app/
-│   ├── api.py
-│   └── app.py
-├── data/
-│   ├── processed/
-│   └── raw/
-├── deploy/
-│   ├── k8s/
-│   │   ├── api-deployment.yaml
-│   │   ├── api-service.yaml
-│   │   ├── configmap.yaml
-│   │   ├── digital-twin-deployment.yaml
-│   │   ├── digital-twin-service.yaml
-│   │   ├── hpa.yaml
-│   │   └── namespace.yaml
-│   └── prometheus/
-│       └── prometheus.yml
-├── docs/
-│   ├── DEVELOPMENT_ROADMAP.md
-│   ├── PROJECT_AUDIT.md
-│   ├── PROJECT_PROGRESS.md
-│   ├── crop_disease_detection_forecasting.md
-│   ├── dataset_documentation.md
-│   ├── decision_support_xai_deployment.md
-│   ├── digital_twin_multiscale_fusion.md
-│   ├── edge_optimization_mission_planning.md
-│   ├── multitemporal_forecasting_mlops.md
-│   ├── production_deployment_release.md
-│   ├── spatial_spectral_deep_learning.md
-│   ├── spectral_indices_classical_baselines.md
-│   ├── structural_inspection_patching.md
-│   └── transformers_self_supervised_learning.md
-├── models/
-├── notebooks/
-│   ├── crop_disease_detection_forecasting.ipynb
-│   ├── dataset_exploration.ipynb
-│   ├── decision_support_xai_deployment.ipynb
-│   ├── deep_learning_spatial_spectral.ipynb
-│   ├── digital_twin_multiscale_fusion.ipynb
-│   ├── edge_optimization_mission_planning.ipynb
-│   ├── multitemporal_forecasting_mlops.ipynb
-│   ├── spectral_indices_classical_baselines.ipynb
-│   ├── structural_inspection_patching.ipynb
-│   └── transformers_self_supervised_learning.ipynb
-├── reports/
-│   ├── capstone_research_writeup.md
-│   ├── deep_learning_pathology_report.md
-│   ├── edge_deployment_digital_twin_report.md
-│   ├── exploratory_data_analysis.md
-│   └── figures/
-├── scripts/
-│   ├── cli.py
-│   ├── crop_disease_detection_forecasting.py
-│   ├── dataset_verification.py
-│   ├── decision_support_xai.py
-│   ├── deep_learning_spatial_spectral.py
-│   ├── digital_twin_multiscale_fusion.py
-│   ├── download_data.py
-│   ├── edge_optimization_mission_planning.py
-│   ├── multitemporal_forecasting_mlops.py
-│   ├── spectral_indices_classical_baselines.py
-│   ├── structural_inspection_patching.py
-│   └── transformers_mae_transfer.py
-├── src/
-│   └── terraspectra/
-├── tests/
-│   ├── conftest.py
-│   ├── test_api.py
-│   ├── test_cli.py
-│   ├── test_deployment.py
-│   └── test_pipeline.py
-├── .dockerignore
-├── Dockerfile
-├── docker-compose.yml
-├── pyproject.toml
-├── requirements.txt
-└── requirements-dev.txt
-```
-
-## Quickstart & Production Operations
-
-### 1. Unified Command-Line Interface (`terraspectra-cli`)
+### 1. Run FastAPI Backend & React Frontend Locally
 
 ```bash
-# Sensor Radiometry & Cube Inspection
+# Install Python dependencies
+pip install -r requirements-dev.txt
+
+# Start FastAPI backend (http://localhost:8000)
+uvicorn app.api:app --host 0.0.0.0 --port 8000
+
+# In a second terminal: start React + Vite dashboard (http://localhost:5173)
+cd frontend
+npm install
+npm run dev
+```
+
+### 2. Unified CLI (`scripts/cli.py`)
+
+```bash
 python scripts/cli.py inspect --json
-
-# Hyperspectral Pixel Pathology Diagnosis & VRA Prescription
 python scripts/cli.py diagnose -x 72 -y 72 --crop "Soybean-mintill"
-
-# Epidemic Multi-Temporal Disease Progression Simulation
 python scripts/cli.py forecast --days 28 --intervention 14 --json
-
-# Spectrometer Optical Drift Audit via PSI
 python scripts/cli.py drift-audit --drift-shift 0.05
-
-# Autonomous Drone Scouting Waypoint Ranking
 python scripts/cli.py scout --limit 5 --json
 ```
 
-### 2. Multi-Container Orchestration (Docker Compose)
+### 3. Docker Compose (Full Stack)
 
 ```bash
-# Build and deploy FastAPI, Streamlit Digital Twin, and Prometheus
 docker compose up -d --build
-
-# Service endpoints:
-# - FastAPI Microservice: http://localhost:8000 (Docs: http://localhost:8000/docs)
-# - Streamlit Digital Twin: http://localhost:8501
+# - React + Vite UI:     http://localhost:5173
+# - FastAPI Microservice: http://localhost:8000 (Swagger: /docs)
+# - Legacy Streamlit UI:  http://localhost:8501
 # - Prometheus Telemetry: http://localhost:9090
 ```
 
-### 3. Verification Test Suite
+### 4. Verification & Quality Gates
 
 ```bash
-pytest tests/ -v
+pytest tests/ -v --cov=src --cov=app --cov=scripts
+flake8 src app scripts tests --count --select=E9,F63,F7,F82 --show-source --statistics
+npm --prefix frontend run build
 ```
