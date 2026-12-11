@@ -312,6 +312,9 @@ def test_real_indian_pines_api_inference():
     assert spec_res.status_code == 200
     assert spec_res.json()["ground_truth_class_name"] == "Soybean-mintill"
 
+    bad_spec_res = client.get("/dataset/pixel-spectrum?x=999&y=10")
+    assert bad_spec_res.status_code == 400
+
     pred_res = client.post("/predict/pixel", json={"pixel_coord": [sx, sy], "top_k": 5})
     assert pred_res.status_code == 200
     pred = pred_res.json()

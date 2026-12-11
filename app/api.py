@@ -36,6 +36,7 @@ except ImportError:
 RAW_DATA_DIR = os.path.join(BASE_DIR, "data", "raw")
 PROC_DATA_DIR = os.path.join(BASE_DIR, "data", "processed")
 MODELS_DIR = os.path.join(BASE_DIR, "models")
+HTTP_422_STATUS = getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422)
 
 if PROMETHEUS_AVAILABLE:
     REQUEST_COUNT = Counter(
@@ -728,7 +729,7 @@ def predict_single_pixel(req: PixelInferenceRequest):
 
     if req.reflectance is None and req.pixel_coord is None:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTP_422_STATUS,
             detail="Request must provide either 'reflectance' (200-band list) or 'pixel_coord' [x, y].",
         )
 
@@ -749,7 +750,7 @@ def predict_single_pixel(req: PixelInferenceRequest):
         ml_out = predictor.predict_pixel(spec_input, top_k=req.top_k, input_unit=input_unit)
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTP_422_STATUS,
             detail=str(exc),
         ) from exc
 
@@ -804,7 +805,7 @@ def predict_batch_pixels(req: BatchInferenceRequest):
                 refl_2d, _ = predictor.validate_and_prepare_spectra(item.reflectance, input_unit=req.input_unit)
             except ValueError as exc:
                 raise HTTPException(
-                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    status_code=HTTP_422_STATUS,
                     detail=f"Invalid reflectance for pixel id={item.id}: {exc}",
                 ) from exc
             resolved_items.append((item.id, refl_2d[0], None, None, "reflectance"))
@@ -814,7 +815,7 @@ def predict_batch_pixels(req: BatchInferenceRequest):
             resolved_items.append((item.id, spec, gt_id, gt_name, "reflectance"))
         else:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=HTTP_422_STATUS,
                 detail=f"Batch pixel id={item.id} must provide either 'reflectance' or 'coord'.",
             )
 
@@ -822,7 +823,7 @@ def predict_batch_pixels(req: BatchInferenceRequest):
     try:
         ml_batch = predictor.predict_batch(spectra_batch, top_k=req.top_k, input_unit="reflectance")
     except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
+        raise HTTPException(status_code=HTTP_422_STATUS, detail=str(exc)) from exc
 
     wl = DATA_CACHE.get("wavelengths", predictor.wavelengths)
     results: List[Dict[str, Any]] = []
@@ -1013,23 +1014,23 @@ def audit_sensor_drift(req: DriftAuditRequest):
         arr = np.asarray(req.sampled_reflectance, dtype=np.float32)
     except (TypeError, ValueError) as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTP_422_STATUS,
             detail=f"Sampled spectra must form a uniform 2D numeric matrix: {exc}",
         ) from exc
 
     if arr.ndim != 2 or arr.shape[1] != 200:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTP_422_STATUS,
             detail=f"Each spectrum in sampled_reflectance must contain exactly 200 bands; got shape {arr.shape}.",
         )
     if not np.all(np.isfinite(arr)):
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTP_422_STATUS,
             detail="Sampled spectra contain NaN or Inf values.",
         )
     if float(np.min(arr)) < 0.0 or float(np.max(arr)) > 1.0:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTP_422_STATUS,
             detail="Sampled reflectance values must lie within [0.0, 1.0].",
         )
 

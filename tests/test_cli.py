@@ -45,6 +45,10 @@ def test_cli_diagnose():
     assert res["stage_id"] in [0, 1, 2, 3]
     assert "conformal_95_ci" in res
     assert 0.0 <= res["vra_spray_dosage_lha"] <= 3.0
+    if res.get("data_source") == "indian_pines_raw" and "model_key" in res:
+        assert res["predicted_class_id"] >= 1
+        assert isinstance(res["predicted_class_name"], str)
+        assert 0.0 <= res["confidence"] <= 1.0
 
 
 def test_cli_forecast():
