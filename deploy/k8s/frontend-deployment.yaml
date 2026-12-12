@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terraspectra-frontend
+  namespace: terraspectra
+  labels:
+    app: terraspectra-frontend
+    tier: web-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: terraspectra-frontend
+  template:
+    metadata:
+      labels:
+        app: terraspectra-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: terraspectra/frontend:11.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10

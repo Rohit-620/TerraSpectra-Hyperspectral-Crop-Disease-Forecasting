@@ -76,6 +76,8 @@ def test_kubernetes_manifests():
         "configmap.yaml",
         "api-deployment.yaml",
         "api-service.yaml",
+        "frontend-deployment.yaml",
+        "frontend-service.yaml",
         "digital-twin-deployment.yaml",
         "digital-twin-service.yaml",
         "hpa.yaml"
